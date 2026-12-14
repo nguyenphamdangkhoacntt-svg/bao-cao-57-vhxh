@@ -142,11 +142,11 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 /* ---------- Cấu hình các bảng ---------- */
 const CDS=['Có','Không'];
 const T={
-b22:{code:'Bảng 2.2',title:'Chi trả không dùng tiền mặt (dòng 4, 5)',src:'Phụ lục 02 · Mục 4b',fq:'m',unit:1,gt:1,
+b22:{code:'Bảng 2.2',title:'Chi trả không dùng tiền mặt (dòng 4, 5, 6)',src:'Phụ lục 02 · Mục 4b',fq:'m',unit:1,gt:1,
  note:'Phòng Văn hóa - Xã hội cung cấp; Công an xã tổng hợp Đề án 06. Ghi số lượng, không ghi tỷ lệ.',
  cols:[{k:'phai',l:'Số phải thực hiện',t:'num'},{k:'lk',l:'Đã đạt lũy kế',t:'num',prev:1},{k:'th',l:'Đạt trong tháng',t:'num',prev:1},{k:'ht',l:'Hệ thống trích xuất, ngày trích xuất',t:'text',w:14}],
- rows:[{k:'r4',l:'4. Người có công và thân nhân',u:'Người'},{k:'r5',l:'5. Đối tượng bảo trợ xã hội, hưu trí xã hội',u:'Người'}],
- check(x){for(const r of['r4','r5']){x.le(r,'th',r,'lk');x.le(r,'lk',r,'phai');x.dec(r,'lk')}}},
+ rows:[{k:'r4',l:'4. Người có công và thân nhân',u:'Người'},{k:'r5',l:'5. Đối tượng bảo trợ xã hội, hưu trí xã hội',u:'Người'},{k:'r6',l:'6. Lương hưu, trợ cấp bảo hiểm xã hội',u:'Người'}],
+ check(x){for(const r of['r4','r5','r6']){x.le(r,'th',r,'lk');x.le(r,'lk',r,'phai');x.dec(r,'lk')}}},
 
 b31:{code:'Bảng 3.1',title:'Cơ sở dữ liệu chuyên ngành',src:'Phụ lục 03 · Mục 4c',fq:'m',gt:1,
  note:'Cơ sở dữ liệu thuộc lĩnh vực Phòng Văn hóa - Xã hội quản lý. Phát sinh cơ sở dữ liệu khác thì bấm “Thêm dòng”.',
@@ -477,7 +477,11 @@ async function loadPeriod(y,m){
   /* Số liệu lấy từ báo cáo đã có (du-lieu-mau/YYYY-MM.json): chỉ nạp vào bảng chưa từng lưu */
   let nap=[];
   if(S.mode!=='db')try{const r=await fetch(`du-lieu-mau/${S.p}.json`,{cache:'no-store'});
-   if(r.ok){const m=await r.json();nap=Object.keys(m).filter(t=>T[t]&&!a[t]&&m[t]&&typeof m[t]==='object');for(const t of nap)a[t]=m[t]}}catch(e){}
+   if(r.ok){const m=await r.json();nap=Object.keys(m).filter(t=>T[t]&&!a[t]&&m[t]&&typeof m[t]==='object');for(const t of nap)a[t]=m[t];
+    /* Bảng đã lưu nhưng thiếu dòng mới bổ sung: chỉ thêm các dòng còn trống */
+    for(const t of Object.keys(m))if(T[t]?.rows&&a[t]?.rows&&m[t]?.rows&&!nap.includes(t)){let add=false;
+     for(const r in m[t].rows)if(!a[t].rows[r]||!Object.values(a[t].rows[r]).some(v=>String(v).trim())){a[t].rows[r]={...m[t].rows[r]};add=true}
+     if(add)nap.push(t)}}}catch(e){}
   if(seq!==loadSeq)return;
   S.data=a;S.prev=b;status(S.mode==='db'?'Đã tải':S.mode==='sheet'?'Đã tải từ Google Sheet':'Lưu tạm trên trình duyệt này');
   renderView();document.body.classList.remove('busy');

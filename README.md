@@ -4,7 +4,7 @@ Trang web tĩnh (một file `index.html`) để cán bộ Phòng Văn hóa - Xã
 
 ## Các bảng
 
-- Đề án 06: Bảng 2.2 (dòng 4, 5: chi trả không dùng tiền mặt)
+- Đề án 06: Bảng 2.2 (dòng 4, 5, 6: chi trả không dùng tiền mặt)
 - Cơ sở dữ liệu: Bảng 3.1 (Bảo trợ xã hội; thêm dòng khi phát sinh cơ sở dữ liệu khác)
 - Hạ tầng, hệ thống: Bảng 3.2 (theo quý), Bảng 3.3
 - Tổ Công nghệ số: Phụ lục 02B, mô hình tiêu biểu, khó khăn vướng mắc
