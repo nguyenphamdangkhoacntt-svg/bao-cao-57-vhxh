@@ -220,7 +220,7 @@ const ORDER=TABS.flatMap(x=>x.t);
 /* Bảng dạng lưới (dòng × cột) để Google Sheet trình bày dễ đọc */
 function gridOf(t){
  const c=T[t],d=D(t),pd=S.prev[t],cv=(col,v)=>{const n=num(v);return (col.t==='num'||col.t==='auto')&&ok(n)?n:String(v??'')};
- const g=[[`${c.code}. ${c.title}${c.fq==='q'?' (theo quý)':''}${d.sobo?' – SỐ LIỆU SƠ BỘ':''}`]];
+ const g=[[`${c.code}. ${c.title}${c.fq==='q'?' (theo quý)':''}`]];
  if(c.rows){
   const f=dd=>{const h=(r,k)=>{const col=c.cols.find(x=>x.k===k);return col?.t==='auto'?col.f(h,r,pg):num(dd?.rows?.[r]?.[k])};return h};
   const pg=pd?f(pd):()=>NaN,v=f(d);
@@ -377,8 +377,6 @@ function section(t){
  ${c.note?`<p class="note">${esc(c.note)}</p>`:''}
  ${offq?'<div class="offq">Tháng này không phải kỳ báo cáo quý (tháng 3, 6, 9, 12). Có thể để trống.</div>':''}
  ${c.rows?fixedTable(t):listTable(t)}
- <div class="foot"><div></div>
- <label class="chk"><input type="checkbox" data-t="${t}" data-sb="1"${d.sobo?' checked':''}> Số liệu sơ bộ</label></div>
  <ul class="w" id="w-${t}"></ul></section>`;
 }
 function refresh(t){
