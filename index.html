@@ -256,6 +256,27 @@ const TABS=[
  {id:'nhanluc',n:'Nhân lực CĐS',t:['b62']},
  {id:'diemnghen',n:'Điểm nghẽn, cam kết',t:['b71','b72','b73','ck']}];
 const FQ={m:'Hằng tháng',q:'Theo quý',e:'Khi phát sinh'};
+const ORDER=TABS.flatMap(x=>x.t);
+/* Bảng dạng lưới (dòng × cột) để Google Sheet trình bày dễ đọc */
+function gridOf(t){
+ const c=T[t],d=D(t),pd=S.prev[t],cv=(col,v)=>{const n=num(v);return (col.t==='num'||col.t==='auto')&&ok(n)?n:String(v??'')};
+ const g=[[`${c.code}. ${c.title}${c.fq==='q'?' (theo quý)':''}${d.sobo?' – SỐ LIỆU SƠ BỘ':''}`]];
+ if(c.rows){
+  const f=dd=>{const h=(r,k)=>{const col=c.cols.find(x=>x.k===k);return col?.t==='auto'?col.f(h,r,pg):num(dd?.rows?.[r]?.[k])};return h};
+  const pg=pd?f(pd):()=>NaN,v=f(d);
+  g.push(['Nội dung',...(c.unit?['Đơn vị tính']:[]),...c.cols.map(x=>x.l)]);
+  for(const r of c.rows){const rv=d.rows[r.k]||{};
+   g.push([r.ed?`${r.l.split('.')[0]}. ${rv._ten||'Cơ sở dữ liệu khác'}`:r.l,...(c.unit?[r.ed?(rv._dv||''):r.u]:[]),
+    ...c.cols.map(col=>{if(col.t==='auto'){const x=col.f(v,r.k,pg);return ok(x)?x:''}return cv(col,rv[col.k])})])}
+ }else{
+  g.push(['STT',...c.cols.map(x=>x.l)]);
+  d.items.forEach((it,i)=>g.push([i+1,...c.cols.map(col=>{if(col.t==='auto'){const x=col.f(it,S.P);return ok(x)?x:''}return cv(col,it[col.k])})]));
+  if(!d.items.length)g.push(['','(không có)']);
+  if(c.summary)g.push(['',c.summary(d.items).map(([a,b])=>`${a}: ${b}`).join('; ')]);
+ }
+ if(String(d.gt||'').trim())g.push(['Giải trình: '+d.gt.trim()]);
+ return g;
+}
 
 /* ---------- Trạng thái ---------- */
 const S={p:null,P:null,data:{},prev:{},tab:TABS[0].id,db:null,mode:'wait',edited:false};
@@ -291,7 +312,8 @@ const lsSet=(k,v)=>{try{localStorage.setItem(LK+k,JSON.stringify(v))}catch{}};
 const SHEET_URL='https://script.google.com/macros/s/AKfycbx-x6zFqT2_bhwi1eI1sWmJq1Kep4Iwc9SwyZ6DCKn-4I2QAofmvUdIvP0FQFSiSjHw/exec';
 const cfg=Object.assign({url:SHEET_URL,key:''},lsGet('cfg')||{});
 if(SHEET_URL&&!cfg.url)cfg.url=SHEET_URL;
-const cfgOk=()=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(cfg.url||'')&&!!cfg.key;
+const urlOk=()=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(cfg.url||'');
+const cfgOk=()=>urlOk()&&!!cfg.key;
 const apiErr=j=>Object.assign(new Error(j&&j.error||'loi'),{code:j&&j.error||'loi'});
 async function apiGet(q){
  const u=new URL(cfg.url);for(const k in q)u.searchParams.set(k,q[k]);u.searchParams.set('key',cfg.key);
@@ -315,7 +337,7 @@ function flush(t){
  clearTimeout(timers[t]);delete timers[t];
  const p=S.p,body={period:p,t,d:JSON.parse(JSON.stringify(D(t))),at:Date.now()};
  if(S.mode==='local'){lsSet(p+'_'+t,body.d);status('Đã lưu trên trình duyệt này');return Promise.resolve()}
- const write=S.mode==='db'?()=>S.db.doc(`bc/${p}_${t}`).set(body):()=>apiPost({action:'save',period:p,t,d:body.d});
+ const write=S.mode==='db'?()=>S.db.doc(`bc/${p}_${t}`).set(body):()=>apiPost({action:'save',period:p,t,d:body.d,grid:gridOf(t),o:ORDER.indexOf(t)});
  chain[t]=(chain[t]||Promise.resolve()).then(write).then(()=>{
   const n=new Date();status(`Đã lưu${S.mode==='sheet'?' lên Google Sheet':''} lúc ${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`)
  }).catch(e=>{status('Lỗi lưu – sửa lại một ô để lưu lại');console.error(e);
@@ -479,7 +501,9 @@ renderTabs();S.P={y:dy,m:dm};deadline();status('Đang kết nối…');
 function useLocal(standalone){S.mode='local';$('#cfgBtn').hidden=false;
  banner(standalone?'Số liệu đang lưu trên trình duyệt của máy này (mỗi máy lưu riêng). Bấm “Lưu trữ” để kết nối Google Sheet dùng chung cho cả phòng.':'Chưa kết nối được kho lưu trữ chung: số liệu đang lưu tạm trên trình duyệt của máy này. Hãy đăng nhập Claude rồi tải lại trang, hoặc bấm “Lưu trữ” để kết nối Google Sheet.','err');
  loadPeriod(+$('#py').value,+$('#pm').value)}
-function fallback(standalone){if(S.mode!=='wait')return;$('#cfgBtn').hidden=false;
+async function fallback(standalone){if(S.mode!=='wait')return;$('#cfgBtn').hidden=false;
+ if(!cfg.key&&urlOk()){S.mode='probe';status('Đang kết nối Google Sheet…');
+  try{await apiGet({action:'ping'});S.mode='sheet';banner('');loadPeriod(dy,dm);return}catch(e){S.mode='wait'}}
  if(cfgOk()){S.mode='sheet';banner('');loadPeriod(dy,dm)}else{useLocal(standalone);
   if(SHEET_URL&&!cfg.key){$('#cfg').hidden=false;$('#cfgUrl').value=cfg.url;$('#cfgMsg').textContent='Nhập mã truy cập của phòng để lưu chung lên Google Sheet.';$('#cfgKey').focus()}}}
 const tm=setTimeout(()=>fallback(),10000);
