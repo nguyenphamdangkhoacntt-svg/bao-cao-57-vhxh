@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhập liệu báo cáo NQ 57 – Phòng Văn hóa - Xã hội</title>
+<meta name="claude:search" content="Trang nhập liệu hằng tháng cho cán bộ Phòng Văn hóa - Xã hội cấp xã, gồm các bảng phụ lục báo cáo triển khai Nghị quyết 57-NQ/TW về khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số. Người dùng chọn kỳ báo cáo rồi điền số liệu vào các bảng; trang tự tính, cảnh báo số liệu sai lệch và lưu theo từng kỳ. Giao diện dạng biểu mẫu bảng tính với dải đầu màu xanh đậm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1715);--ink:light-dark(#14201d,#e6efec);--mute:light-dark(#5b6b67,#9fb1ac);
+--g:#00463c;--g2:light-dark(#e6f5c8,#1d3a2f);--lime:#e6f5c8;--coral:#ff6f59;
+--line:light-dark(#d9e2df,#2a3835);--cell:light-dark(#fff,#141f1c);--auto:light-dark(#f2f7f5,#1a2724);--head:light-dark(#f5f8f7,#18231f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+.scroll{overflow-x:auto}
+header.top{background:var(--g);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top .wrap{padding-top:22px;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(24px,3.4vw,36px)}
+.top .sub{color:var(--lime);margin-top:6px;font-size:15px}
+.period{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.period label{font-size:14px;color:var(--lime)}
+.period select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #ffffff55;background:#ffffff14;color:#fff}
+.period select option{color:#14201d}
+.dl{width:100%;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:#d6e9e2;border-top:1px solid #ffffff22;padding-top:12px}
+.dl b{color:#fff;font-weight:600}
+.dl .due{color:var(--lime)}.dl .late{color:#ffb3a7}
+#status{margin-left:auto}
+nav.tabs{background:var(--g);position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff22}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;font:inherit;font-size:15px;font-weight:500;color:#d6e9e2;background:none;border:0;border-radius:8px 8px 0 0;min-height:46px;padding:0 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+nav button:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+.cnt{font-size:12px;font-weight:700;background:var(--coral);color:#fff;border-radius:99px;padding:1px 7px}
+main .wrap{padding-top:24px;padding-bottom:60px}
+section.tb{margin-bottom:44px}
+.tb h2{font-size:clamp(20px,2.4vw,26px);margin:6px 0 4px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.code{font-weight:700;color:var(--g);background:var(--g2);border-radius:6px;padding:2px 8px}
+:root[data-theme=dark] .code{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .code{color:var(--lime)}}
+.fq{border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.fq.q{border-color:var(--coral);color:var(--coral)}
+.note{font-size:14px;color:var(--mute);margin:6px 0 12px;max-width:80ch}
+.offq{font-size:14px;background:var(--g2);border-radius:8px;padding:8px 12px;margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--cell)}
+th,td{border:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:var(--head);font-weight:600;padding:8px;font-size:13px;line-height:1.3}
+td.lb{padding:8px;min-width:15em;line-height:1.35}
+td.u{padding:8px;color:var(--mute);white-space:nowrap}
+td.ix{padding:8px;text-align:center;color:var(--mute);width:3em}
+td input,td select,td textarea{font:inherit;font-size:16px;width:100%;border:0;background:transparent;color:inherit;padding:8px;min-height:42px;display:block;border-radius:0}
+td textarea{resize:vertical;min-height:42px;line-height:1.35}
+td input:focus,td select:focus,td textarea:focus{outline:2px solid var(--g);outline-offset:-2px;background:var(--g2)}
+td.n input{text-align:right;font-variant-numeric:tabular-nums}
+td.a{background:var(--auto);text-align:right;padding:8px;font-weight:600;font-variant-numeric:tabular-nums}
+td .pv{display:block;font-size:12px;color:var(--mute);padding:0 8px 5px;text-align:right}
+td.bad{box-shadow:inset 0 0 0 2px var(--coral)}
+td.lb input{padding:4px 0;min-height:32px;border-bottom:1px dashed var(--line)}
+.del{border:0;background:none;color:var(--mute);font-size:20px;min-width:44px;min-height:42px;cursor:pointer}
+.del:hover{color:var(--coral)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--g);background:var(--g);color:#fff;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.sum{font-size:14px;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.sum b{font-variant-numeric:tabular-nums}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;margin-top:12px;align-items:start}
+.foot label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
+.foot textarea{font:inherit;font-size:16px;width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--cell);color:inherit}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.chk input{width:20px;height:20px;accent-color:var(--g)}
+ul.w{list-style:none;padding:0;margin:12px 0 0;font-size:14px}
+ul.w li{padding:6px 10px;border-left:4px solid var(--coral);background:light-dark(#fff1ee,#2b1915);margin-bottom:4px}
+ul.w li.i{border-color:var(--line);background:var(--head);color:var(--mute)}
+ul.w li.okk{border-color:var(--g);background:var(--g2)}
+.banner{border-radius:8px;padding:10px 14px;margin-bottom:20px;font-size:14px;background:var(--g2)}
+.banner.err{background:light-dark(#fff1ee,#2b1915);border-left:4px solid var(--coral)}
+.busy main{opacity:.5;pointer-events:none}
+@media(max-width:700px){.foot{grid-template-columns:1fr}#status{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="busy">
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Nhập liệu báo cáo Nghị quyết 57</h1>
+      <div class="sub">Phòng Văn hóa - Xã hội · các bảng phụ lục được phân công</div>
+    </div>
+    <div class="period">
+      <label for="pm">Kỳ báo cáo tháng</label>
+      <select id="pm"></select>
+      <select id="py" aria-label="Năm"></select>
+    </div>
+    <div class="dl" id="dl"></div>
+  </div>
+</header>
+<nav class="tabs"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<main><div class="wrap"><div id="msg"></div><div id="view"></div></div></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v==null)return NaN;let s=String(v).trim().replace(/\s/g,'');if(!s)return NaN;
+  if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');
+  return /^-?\d+(\.\d+)?$/.test(s)?+s:NaN};
+const ok=Number.isFinite;
+const fmt=x=>ok(x)?x.toLocaleString('vi-VN'):'';
+const sgn=x=>ok(x)?(x>0?'+':'')+fmt(x):'';
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+/* ---------- Cấu hình các bảng ---------- */
+const CDS=['Có','Không'];
+const T={
+b22:{code:'Bảng 2.2',title:'Chi trả không dùng tiền mặt (dòng 4, 5)',src:'Phụ lục 02 · Mục 4b',fq:'m',unit:1,gt:1,
+ note:'Phòng Văn hóa - Xã hội cung cấp; Công an xã tổng hợp Đề án 06. Ghi số lượng, không ghi tỷ lệ.',
+ cols:[{k:'phai',l:'Số phải thực hiện',t:'num'},{k:'lk',l:'Đã đạt lũy kế',t:'num',prev:1},{k:'th',l:'Đạt trong tháng',t:'num',prev:1},{k:'ht',l:'Hệ thống trích xuất, ngày trích xuất',t:'text',w:14}],
+ rows:[{k:'r4',l:'4. Người có công và thân nhân',u:'Người'},{k:'r5',l:'5. Đối tượng bảo trợ xã hội, hưu trí xã hội',u:'Người'}],
+ check(x){for(const r of['r4','r5']){x.le(r,'th',r,'lk');x.le(r,'lk',r,'phai');x.dec(r,'lk')}}},
+
+b61:{code:'Bảng 6.1',title:'Chỉ tiêu then chốt chưa có kết quả (dòng 3, 4)',src:'Phụ lục 05',fq:'m',gt:1,
+ note:'Thống kê đơn vị, lĩnh vực, thủ tục chưa có kết quả (bằng 0), ghi tên tại cột tên. Dòng 4 báo cáo theo quý.',
+ cols:[{k:'so',l:'Số TTHC/đơn vị chưa có kết quả',t:'num',prev:1},{k:'toan',l:'Giá trị toàn xã (tham khảo)',t:'num'},
+  {k:'tg',l:'Tăng (+)/giảm (–) so với tháng trước',t:'auto',f:(g,r,p)=>g(r,'so')-p(r,'so'),sign:1},
+  {k:'ten',l:'Tên TTHC/đơn vị chưa có kết quả',t:'text',w:14},{k:'bp',l:'Biện pháp trong tháng và kết quả',t:'text',w:14}],
+ rows:[{k:'r3',l:'3. Đơn vị/lĩnh vực/TTHC chưa thực hiện chi trả an sinh xã hội không dùng tiền mặt'},{k:'r4',l:'4. Đơn vị chưa bảo đảm sóng, điện, trang thiết bị tối thiểu (theo quý)'}],
+ check(x){for(const r of['r3','r4'])if(x.v(r,'so')>0&&!x.raw(r,'ten'))x.w(`${x.lab(r,'ten')}: cần ghi tên khi số chưa có kết quả lớn hơn 0`,[r,'ten'])}},
+
+b31:{code:'Bảng 3.1',title:'Cơ sở dữ liệu chuyên ngành',src:'Phụ lục 03 · Mục 4c · Chủ trì tổng hợp',fq:'m',unit:1,gt:1,
+ note:'Các cơ quan, đơn vị cung cấp số liệu cơ sở dữ liệu thuộc lĩnh vực phụ trách; Phòng Văn hóa - Xã hội tổng hợp.',
+ cols:[{k:'kl',l:'Khối lượng phải thực hiện',t:'num'},{k:'lk',l:'Đã đạt “đúng, đủ, sạch, sống” lũy kế',t:'num',prev:1},{k:'th',l:'Thực hiện trong tháng',t:'num'},
+  {k:'kn',l:'Đã kết nối CSDL quốc gia',t:'sel',o:CDS},{k:'cq',l:'Cơ quan cung cấp số liệu',t:'text',w:11}],
+ rows:[{k:'dat',l:'1. Đất đai',u:'Thửa'},{k:'ks',l:'2. Hộ tịch: khai sinh',u:'Bản ghi'},{k:'kh',l:'3. Hộ tịch: kết hôn',u:'Bản ghi'},{k:'bt',l:'4. Bảo trợ xã hội',u:'Đối tượng'},
+  {k:'k1',l:'5. Cơ sở dữ liệu khác',ed:1},{k:'k2',l:'6. Cơ sở dữ liệu khác',ed:1}],
+ check(x){for(const r of['dat','ks','kh','bt','k1','k2']){x.le(r,'th',r,'lk');x.le(r,'lk',r,'kl');x.dec(r,'lk')}}},
+
+b32:{code:'Bảng 3.2',title:'Điều kiện hạ tầng tối thiểu',src:'Phụ lục 03 · Mục 4d · Chủ trì tổng hợp',fq:'q',gt:1,
+ note:'Phòng Kinh tế cung cấp thông tin điện lưới; các cơ quan, đơn vị cung cấp thông tin trang thiết bị, kết nối mạng.',
+ cols:[{k:'dau',l:'Số còn lại đầu tháng',t:'num',prevFrom:'cuoi'},{k:'xl',l:'Đã xử lý trong tháng',t:'num'},
+  {k:'cuoi',l:'Số còn lại cuối tháng',t:'auto',f:(g,r)=>g(r,'dau')-(ok(g(r,'xl'))?g(r,'xl'):0)},{k:'ten',l:'Tên ấp/khu phố, đơn vị còn lại',t:'text',w:14}],
+ rows:[{k:'r1',l:'1. Số ấp/khu phố chưa có sóng di động'},{k:'r2',l:'2. Số ấp/khu phố chưa có điện lưới'},{k:'r3',l:'3. Số cơ quan, đơn vị chưa bảo đảm trang thiết bị tối thiểu'},{k:'r4',l:'4. Số cơ quan, đơn vị chưa kết nối mạng truyền số liệu chuyên dùng'}],
+ check(x){for(const r of['r1','r2','r3','r4']){x.le(r,'xl',r,'dau');const a=x.v(r,'dau'),b=x.p(r,'cuoi');
+  if(ok(a)&&ok(b)&&a!==b)x.w(`${x.lab(r,'dau')} (${fmt(a)}) khác số còn lại cuối tháng trước (${fmt(b)})`,[r,'dau'],'i');
+  if(x.v(r,'cuoi')>0&&!x.raw(r,'ten'))x.w(`${x.lab(r,'ten')}: cần ghi tên nơi còn lại`,[r,'ten'])}}},
+
+b33:{code:'Bảng 3.3',title:'Hệ thống dùng chung và an toàn thông tin',src:'Phụ lục 03 · Mục 4d, 4e',fq:'e',gt:1,
+ note:'Dòng 3, 3a, 4 (an toàn thông tin, an ninh mạng) do Công an xã cung cấp. Sự cố hệ thống dùng chung báo cáo khi phát sinh.',
+ cols:[{k:'sl',l:'Số lượng',t:'num',prev:1},{k:'gc',l:'Ghi chú (tên hệ thống, nguyên nhân, kết quả xử lý)',t:'text',w:20}],
+ rows:[{k:'r1',l:'1. Số hệ thống thông tin đang vận hành'},{k:'r2',l:'2. Trong đó: số hệ thống đã được phê duyệt hồ sơ cấp độ'},{k:'r3',l:'3. Số sự cố an toàn thông tin trong tháng'},{k:'r3a',l:'3a. Trong đó: số sự cố đã xử lý xong'},
+  {k:'r4',l:'4. Số điểm yếu nghiêm trọng chưa khắc phục'},{k:'r5',l:'5. Số lần gián đoạn của hệ thống dùng chung (trung tâm dữ liệu, nền tảng chia sẻ dữ liệu, quản lý văn bản, giải quyết TTHC)'},{k:'r5a',l:'5a. Tổng số giờ gián đoạn'}],
+ check(x){x.le('r2','sl','r1','sl');x.le('r3a','sl','r3','sl');
+  if(x.v('r5','sl')>0&&!ok(x.v('r5a','sl')))x.w('Dòng 5a: cần ghi tổng số giờ gián đoạn khi có gián đoạn',['r5a','sl'])}},
+
+p2b:{code:'Phụ lục 02B',title:'Tổ Công nghệ số cộng đồng và Tổ công tác Đề án 06',src:'Mục 4g · Chủ trì tổng hợp',fq:'m',unit:1,gt:1,
+ note:'Cột Tổ công tác Đề án 06 do Công an xã cung cấp. Trường hợp hai Tổ kiêm nhiệm, hợp nhất hoặc cùng thực hiện một kết quả thì chỉ thống kê một lần, ghi rõ tại cột Ghi chú.',
+ cols:[{k:'cn',l:'Tổ Công nghệ số cộng đồng',t:'num',prev:1},{k:'da',l:'Tổ công tác Đề án 06',t:'num',prev:1},{k:'gc',l:'Ghi chú',t:'text',w:12}],
+ rows:[['Tổng số thôn, tổ dân phố trên địa bàn','địa bàn'],['Số Tổ Công nghệ số cộng đồng đã thành lập','Tổ'],['Số Tổ Công tác triển khai Đề án 06 cấp thôn, tổ dân phố đã thành lập','Tổ'],
+  ['Số địa bàn tổ chức kiêm nhiệm/hợp nhất hoặc cùng một lực lượng thực hiện nhiệm vụ của cả hai Tổ','địa bàn'],['Tổng số thành viên tham gia các Tổ','người'],['Số thành viên đã được tập huấn, bồi dưỡng','người'],
+  ['Số Tổ hoạt động thường xuyên','Tổ'],['Số Tổ hoạt động chưa thường xuyên/thực tế không hoạt động','Tổ'],['Số buổi tuyên truyền, hướng dẫn trực tiếp','buổi'],
+  ['Số lượt người được tuyên truyền, hướng dẫn','lượt'],['Số lượt người được hỗ trợ thực hiện dịch vụ công trực tuyến','lượt'],['Số hồ sơ trực tuyến được Tổ trực tiếp hướng dẫn, hỗ trợ','hồ sơ'],
+  ['Số lượt người được hướng dẫn cài đặt, kích hoạt, sử dụng VNeID','lượt'],['Số lượt người được hướng dẫn sử dụng thông tin, giấy tờ, tiện ích số trên VNeID','lượt'],['Số lượt/người được phổ cập kỹ năng số cơ bản','lượt/người'],
+  ['Số lượt/người được hỗ trợ tham gia Bình dân học vụ số','lượt/người'],['Số trường hợp dữ liệu được rà soát, phát hiện cần điều chỉnh/bổ sung','trường hợp'],['Số trường hợp dữ liệu đã được phối hợp xử lý, cập nhật','trường hợp'],
+  ['Số hộ kinh doanh/người dân được hỗ trợ ứng dụng công nghệ số trong sản xuất, kinh doanh','trường hợp'],['Số lượt người được hướng dẫn thanh toán không dùng tiền mặt','lượt'],['Số mô hình, sáng kiến do Tổ tham gia triển khai','mô hình'],
+  ['Số yêu cầu hỗ trợ, phản ánh, kiến nghị của người dân được tiếp nhận','trường hợp'],['Số yêu cầu hỗ trợ, phản ánh, kiến nghị đã được Tổ trực tiếp giải đáp/hỗ trợ','trường hợp'],['Kinh phí bố trí/huy động phục vụ hoạt động của các Tổ','đồng']]
+  .map((a,i)=>({k:'r'+(i+1),l:`${i+1}. ${a[0]}`,u:a[1]})),
+ check(x){for(const c of['cn','da']){x.le('r6',c,'r5',c);x.le('r18',c,'r17',c);x.le('r23',c,'r22',c);
+  const to=c==='cn'?x.v('r2','cn'):x.v('r3','da'),s=(ok(x.v('r7',c))?x.v('r7',c):0)+(ok(x.v('r8',c))?x.v('r8',c):0);
+  if(ok(to)&&s>to)x.w(`${x.lab('r7',c)} + dòng 8 (${fmt(s)}) lớn hơn số Tổ đã thành lập (${fmt(to)})`,['r7',c])}}},
+
+mh:{code:'Kèm Phụ lục 02B',title:'Mô hình, cách làm tiêu biểu (tối đa 05)',src:'Mục 4g',fq:'m',max:5,
+ cols:[{k:'ten',l:'Tên mô hình, cách làm',w:16},{k:'kq',l:'Kết quả, giá trị mang lại',w:18},{k:'db',l:'Ấp, địa bàn',w:9}]},
+kk:{code:'Kèm Phụ lục 02B',title:'Khó khăn, vướng mắc nổi bật (tối đa 05)',src:'Mục 4g',fq:'m',max:5,
+ cols:[{k:'nd',l:'Khó khăn, vướng mắc',w:22},{k:'dx',l:'Đề xuất hướng xử lý',w:18}]},
+
+bt:{code:'Phụ lục 04',title:'Bài toán lớn, sản phẩm khoa học, công nghệ trọng tâm',src:'Mục 5 · Chủ trì tổng hợp',fq:'m',
+ note:'Mốc phải đạt và kết quả thực tế trong tháng; sản phẩm đã có, nơi thử nghiệm hoặc áp dụng, đối tượng thụ hưởng; kinh phí đã giải ngân; vướng mắc. Hằng tháng chỉ báo cáo bài toán có thay đổi, báo đầy đủ theo quý. Bài toán mới ở bước ban hành kế hoạch ghi “chưa có sản phẩm”.',
+ carry:p=>p.map(it=>({...it,kq:'',vm:''})),carryLabel:'Chép danh sách từ tháng trước',
+ cols:[{k:'ten',l:'Bài toán, sản phẩm',w:14},{k:'moc',l:'Mốc phải đạt',w:10},{k:'kq',l:'Kết quả thực tế trong tháng',w:14},{k:'sp',l:'Sản phẩm đã có',w:11},
+  {k:'noi',l:'Nơi thử nghiệm, áp dụng',w:10},{k:'dt',l:'Đối tượng thụ hưởng',w:10},{k:'kp',l:'Kinh phí đã giải ngân',w:8},{k:'vm',l:'Vướng mắc',w:12}]},
+
+b52:{code:'Bảng 5.2',title:'Dự án chưa được phân bổ vốn hoặc giải ngân chậm',src:'Phụ lục 04 · Mục 6b · Phối hợp Phòng Kinh tế',fq:'m',
+ note:'Chỉ các dự án thuộc lĩnh vực khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số. Đơn vị: tỷ đồng.',
+ carry:p=>p.map(it=>({...it})),carryLabel:'Chép dự án từ tháng trước',
+ cols:[{k:'ten',l:'Tên dự án',w:14},{k:'cdt',l:'Chủ đầu tư',w:10},{k:'tm',l:'Tổng mức đầu tư',t:'num',w:7},{k:'vg',l:'Vốn giao năm',t:'num',w:7},{k:'gn',l:'Đã giải ngân',t:'num',w:7},
+  {k:'buoc',l:'Bước đang dừng',t:'sel',o:['Chủ trương','Thẩm định','Phê duyệt','Lựa chọn nhà thầu','Thanh toán'],w:9},{k:'cq',l:'Cơ quan đang xử lý hồ sơ',w:10},
+  {k:'nd',l:'Số ngày ở bước hiện tại',t:'num',w:6},{k:'dx',l:'Đề xuất',t:'sel',o:['Tiếp tục','Điều chỉnh','Dừng'],w:8}],
+ check(x){x.items.forEach((it,i)=>{const gn=num(it.gn),vg=num(it.vg),tm=num(it.tm);
+  if(ok(gn)&&ok(vg)&&gn>vg)x.w(`Dòng ${i+1}: đã giải ngân lớn hơn vốn giao năm`,[it.id,'gn']);
+  if(ok(vg)&&ok(tm)&&vg>tm)x.w(`Dòng ${i+1}: vốn giao năm lớn hơn tổng mức đầu tư`,[it.id,'vg'])})}},
+
+b62:{code:'Bảng 6.2',title:'Nhân lực chuyển đổi số',src:'Phụ lục 05 · Mục 6c · Chủ trì tổng hợp',fq:'q',
+ note:'Phòng Kinh tế cung cấp số liệu kinh phí thực hiện chế độ theo Nghị định 179/2025/NĐ-CP; Công an xã và các đơn vị cung cấp thông tin nhân lực thuộc phạm vi quản lý.',
+ cols:[{k:'bc',l:'Biên chế được giao',t:'num'},{k:'bt',l:'Đã bố trí',t:'num',prev:1},{k:'thieu',l:'Còn thiếu',t:'auto',f:(g,r)=>g(r,'bc')-g(r,'bt')},{k:'dk',l:'Dự kiến tuyển dụng trong quý tới',t:'num'},{k:'ld',l:'Lý do chưa bố trí đủ',t:'text',w:16}],
+ rows:[{k:'r1',l:'Nhân lực chuyển đổi số cấp xã'}],
+ check(x){x.le('r1','bt','r1','bc');if(x.v('r1','thieu')>0&&!x.raw('r1','ld'))x.w('Còn thiếu nhân lực: cần ghi lý do chưa bố trí đủ',['r1','ld'])}},
+
+b71:{code:'Bảng 7.1',title:'Điểm nghẽn thuộc lĩnh vực phụ trách',src:'Phụ lục 06 · Mục 7',fq:'m',
+ note:'Ghi cả điểm nghẽn đã báo các tháng trước nhưng chưa xong; chỉ cập nhật việc đã làm, không nhắc lại nguyên nhân. Chỉ ghi “Đã xong” khi có văn bản, quyết định hoặc kết quả đã giải quyết. Điểm nghẽn thuộc thẩm quyền xã báo cáo kết quả tự xử lý, không kiến nghị lên tỉnh.',
+ carry:p=>p.filter(it=>it.kq!=='Đã xong').map(it=>({...it,dl:'',kq:''})),carryLabel:'Chép điểm nghẽn chưa xong từ tháng trước',
+ cols:[{k:'nd',l:'Điểm nghẽn (quy định, hệ thống hoặc địa bàn đang vướng)',w:18},{k:'tq',l:'Thẩm quyền xử lý',t:'sel',o:['Xã','Tỉnh','Trung ương'],w:8},
+  {k:'ps',l:'Phát sinh từ tháng (tháng/năm)',w:7},{k:'st',l:'Số tháng tồn đọng',t:'auto',f:(it,P)=>{const m=String(it.ps||'').match(/(\d{1,2})\s*[\/.-]\s*(\d{4})/);return m?(P.y-+m[2])*12+(P.m-+m[1]):NaN}},
+  {k:'dl',l:'Việc đã làm trong tháng',w:16},{k:'kq',l:'Kết quả',t:'sel',o:['Đã xong','Đang chờ','Quá hạn'],w:8}],
+ summary:it=>[['Tổng số',it.length],['Đã xong',it.filter(i=>i.kq==='Đã xong').length],['Đang chờ',it.filter(i=>i.kq==='Đang chờ').length],['Quá hạn',it.filter(i=>i.kq==='Quá hạn').length]],
+ check(x){x.items.forEach((it,i)=>{if(it.kq==='Đã xong'&&!String(it.dl||'').trim())x.w(`Dòng ${i+1}: ghi “Đã xong” cần nêu văn bản, quyết định hoặc kết quả đã giải quyết`,[it.id,'dl']);
+  if(it.ps&&!/(\d{1,2})\s*[\/.-]\s*(\d{4})/.test(it.ps))x.w(`Dòng ${i+1}: ghi tháng phát sinh dạng tháng/năm, ví dụ 10/2026`,[it.id,'ps'])})}},
+
+b72:{code:'Bảng 7.2',title:'Kiến nghị với tỉnh',src:'Phụ lục 06 · Mục 7',fq:'m',
+ note:'Chỉ ghi kiến nghị mới hoặc chưa được giải quyết; kiến nghị đã gửi thì ghi rõ văn bản đã gửi. Không ghi kiến nghị chung không gắn với địa phương.',
+ carry:p=>p.filter(it=>it.tt!=='Đã trả lời').map(it=>({...it,tt:'Chưa trả lời',st:String((num(it.st)||0)+1)})),carryLabel:'Chép kiến nghị chưa được trả lời',
+ cols:[{k:'nd',l:'Nội dung kiến nghị',w:16},{k:'cq',l:'Cơ quan có thẩm quyền',w:10},{k:'sp',l:'Sản phẩm mong muốn',w:11},{k:'th',l:'Thời hạn đề nghị',w:7},
+  {k:'vb',l:'Văn bản đã gửi (số, ngày)',w:9},{k:'tt',l:'Tình trạng',t:'sel',o:['Đã trả lời','Chưa trả lời'],w:8},{k:'st',l:'Số tháng tồn đọng',t:'num',w:5}]},
+
+b73:{code:'Bảng 7.3',title:'Đối chiếu cam kết tháng trước',src:'Phụ lục 06 · Mục 8a',fq:'m',
+ carry:null,carryLabel:'Lấy cam kết đã ghi ở tháng trước',
+ cols:[{k:'ck',l:'Cam kết tại báo cáo tháng trước',w:18},{k:'kq',l:'Kết quả',t:'sel',o:['Đạt','Chưa đạt'],w:7},{k:'sp',l:'Sản phẩm, số liệu đạt được',w:14},{k:'ld',l:'Lý do chưa đạt và thời hạn mới',w:14}],
+ check(x){x.items.forEach((it,i)=>{if(it.kq==='Chưa đạt'&&!String(it.ld||'').trim())x.w(`Dòng ${i+1}: chưa đạt cần ghi lý do và thời hạn mới`,[it.id,'ld']);
+  if(it.kq==='Đạt'&&!String(it.sp||'').trim())x.w(`Dòng ${i+1}: đạt cần ghi sản phẩm, số liệu cụ thể`,[it.id,'sp'])})}},
+
+ck:{code:'Mục 8b',title:'Nhiệm vụ trọng tâm tháng tiếp theo (02–03 kết quả)',src:'Sẽ chuyển sang Bảng 7.3 của tháng sau',fq:'m',max:3,
+ cols:[{k:'sp',l:'Kết quả, sản phẩm cụ thể',w:20},{k:'th',l:'Thời hạn',w:8},{k:'cq',l:'Cơ quan, người chịu trách nhiệm',w:12}]}
+};
+T.b73.carryFrom='ck';
+T.b73.carry=p=>p.filter(it=>it.sp).map(it=>({ck:`${it.sp}${it.th?' – hạn '+it.th:''}${it.cq?' – '+it.cq:''}`,kq:'',sp:'',ld:'',src:it.id}));
+
+const TABS=[
+ {id:'da06',n:'Đề án 06',t:['b22','b61']},
+ {id:'csdl',n:'Cơ sở dữ liệu',t:['b31']},
+ {id:'hatang',n:'Hạ tầng, hệ thống',t:['b32','b33']},
+ {id:'cnscd',n:'Tổ Công nghệ số',t:['p2b','mh','kk']},
+ {id:'khcn',n:'KHCN, dự án',t:['bt','b52']},
+ {id:'nhanluc',n:'Nhân lực CĐS',t:['b62']},
+ {id:'diemnghen',n:'Điểm nghẽn, cam kết',t:['b71','b72','b73','ck']}];
+const FQ={m:'Hằng tháng',q:'Theo quý',e:'Khi phát sinh'};
+
+/* ---------- Trạng thái ---------- */
+const S={p:null,P:null,data:{},prev:{},tab:TABS[0].id,db:null,mode:'wait',edited:false};
+const blank=t=>T[t].rows?{rows:{},gt:'',sobo:false}:{items:[],gt:'',sobo:false};
+const D=t=>S.data[t]||(S.data[t]=blank(t));
+const pid=(y,m)=>`${y}-${String(m).padStart(2,'0')}`;
+const prevOf=P=>P.m===1?{y:P.y-1,m:12}:{y:P.y,m:P.m-1};
+
+/* ---------- Kỳ báo cáo ---------- */
+const now=new Date();
+let dy=now.getFullYear(),dm=now.getMonth()+1;if(now.getDate()>14){dm++;if(dm>12){dm=1;dy++}}
+if(dy<2026||(dy===2026&&dm<11)){dy=2026;dm=11}
+$('#pm').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">Tháng ${i+1}</option>`).join('');
+$('#py').innerHTML=[2026,2027,2028].map(y=>`<option>${y}</option>`).join('');
+$('#pm').value=dm;$('#py').value=dy;
+
+function deadline(){
+ const{y,m}=S.P,pp=prevOf(S.P),q=m%3===0;
+ let due=new Date(y,m-1,14,10),dueT=`10 giờ, ngày 14/${m}/${y}`;
+ if(y===2026&&m===11){due=new Date(2026,10,19,11);dueT='11 giờ, ngày 19/11/2026'}
+ const t0=new Date(),d0=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()),d1=new Date(due.getFullYear(),due.getMonth(),due.getDate());
+ let days=Math.round((d1-d0)/864e5);if(days===0&&t0>due)days=-0.5;
+ const st=days===-0.5?'<span class="late">đã quá giờ nộp hôm nay</span>':days<0?`<span class="late">đã quá hạn ${-days} ngày</span>`:days===0?'<span class="due">hạn hôm nay</span>':`<span class="due">còn ${days} ngày</span>`;
+ $('#dl').innerHTML=`<span>Chốt số liệu: <b>15/${pp.m}/${pp.y} – 14/${m}/${y}</b></span><span>Gửi Công an xã trước <b>${dueT}</b> · ${st}</span>${q?'<span>Kỳ này có <b>bảng báo cáo quý</b></span>':''}<span id="status"></span>`;
+}
+const status=t=>{const e=$('#status');if(e)e.textContent=t};
+
+/* ---------- Lưu trữ ---------- */
+const LK='vhxh57:';
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LK+k)||'null')}catch{return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(LK+k,JSON.stringify(v))}catch{}};
+async function fetchPeriod(p){
+ const out={};
+ if(S.mode==='db'){
+  const q=await S.db.collection('bc').where('period','==',p).get();
+  for(const s of q.docs){const d=s.data();if(d&&T[d.t])out[d.t]=JSON.parse(JSON.stringify(d.d||{}))}
+ }else for(const t in T){const v=lsGet(p+'_'+t);if(v)out[t]=v}
+ return out;
+}
+const timers={},chain={};
+function save(t){S.edited=true;clearTimeout(timers[t]);status('Đang lưu…');timers[t]=setTimeout(()=>flush(t),700)}
+function flush(t){
+ clearTimeout(timers[t]);delete timers[t];
+ const p=S.p,body={period:p,t,d:JSON.parse(JSON.stringify(D(t))),at:Date.now()};
+ if(S.mode!=='db'){lsSet(p+'_'+t,body.d);status('Đã lưu trên trình duyệt này');return Promise.resolve()}
+ const ref=S.db.doc(`bc/${p}_${t}`);
+ chain[t]=(chain[t]||Promise.resolve()).then(()=>ref.set(body)).then(()=>{
+  const n=new Date();status(`Đã lưu lúc ${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`)
+ }).catch(e=>{status('Lỗi lưu – thử lại');console.error(e);
+  if(e&&e.code==='invalid_argument')banner('Tài khoản này chỉ có quyền xem, không lưu được số liệu.','err')});
+ return chain[t];
+}
+const flushAll=()=>Promise.all(Object.keys(timers).map(flush));
+
+/* ---------- Kiểm tra ---------- */
+function warns(t){
+ const c=T[t],d=D(t),pd=S.prev[t],out=[];
+ const w=(msg,cell,l='b')=>out.push({msg,cell,l});
+ if(c.rows){
+  const raw=(dd,r,k)=>String(dd?.rows?.[r]?.[k]??'').trim();
+  const get=(dd,pg)=>(r,k)=>{const col=c.cols.find(x=>x.k===k);return col?.t==='auto'?col.f(get(dd,pg),r,pg||(()=>NaN)):num(raw(dd,r,k))};
+  const pg=pd?get(pd):()=>NaN,v=get(d,pg);
+  const rn=r=>{const row=c.rows.find(x=>x.k===r);return'Dòng '+row.l.split('.')[0]};
+  const cn=k=>c.cols.find(x=>x.k===k).l;
+  const lab=(r,k)=>`${rn(r)} – ${cn(k)}`;
+  for(const row of c.rows)for(const col of c.cols){if(col.t!=='num')continue;const s=raw(d,row.k,col.k);if(!s)continue;
+   if(/%/.test(s))w(`${lab(row.k,col.k)}: ghi số lượng, không ghi tỷ lệ`,[row.k,col.k]);
+   else if(!ok(num(s))&&!/chưa có số liệu/i.test(s))w(`${lab(row.k,col.k)}: “${s}” không phải là số`,[row.k,col.k]);
+   else if(num(s)<0)w(`${lab(row.k,col.k)}: số âm`,[row.k,col.k])}
+  const gt=String(d.gt||'').trim();
+  const x={v,p:pg,raw:(r,k)=>raw(d,r,k),w,lab,
+   le(r1,k1,r2,k2){const a=v(r1,k1),b=v(r2,k2);if(ok(a)&&ok(b)&&a>b)w(`${lab(r1,k1)} (${fmt(a)}) lớn hơn ${r1===r2?cn(k2):lab(r2,k2)} (${fmt(b)})`,[r1,k1])},
+   dec(r,k){const a=v(r,k),b=pg(r,k);if(ok(a)&&ok(b)&&a<b)w(`${lab(r,k)} giảm so với tháng trước (${fmt(b)} → ${fmt(a)})${gt?' – đã có giải trình':' – cần ghi giải trình'}`,[r,k],gt?'i':'b')}};
+  c.check?.(x);
+ }else{
+  const items=d.items||[];
+  if(c.max&&items.length>c.max)w(`Chỉ ghi tối đa ${c.max} dòng (đang có ${items.length})`,null);
+  items.forEach((it,i)=>c.cols.forEach(col=>{if(col.t==='num'){const s=String(it[col.k]||'').trim();if(s&&!ok(num(s)))w(`Dòng ${i+1} – ${col.l}: “${s}” không phải là số`,[it.id,col.k])}}));
+  c.check?.({items,w});
+ }
+ return out;
+}
+
+/* ---------- Vẽ giao diện ---------- */
+function prevHint(t,r,col){
+ const pd=S.prev[t];if(!pd)return'';
+ if(col.prevFrom){const c=T[t],ac=c.cols.find(x=>x.k===col.prevFrom),g=(rr,k)=>num(pd.rows?.[rr]?.[k]);const v=ac.f(g,r,()=>NaN);return ok(v)?`<small class="pv">Cuối tháng trước: ${fmt(v)}</small>`:''}
+ if(!col.prev)return'';const v=pd.rows?.[r]?.[col.k];return v!=null&&v!==''?`<small class="pv">Tháng trước: ${esc(v)}</small>`:'';
+}
+function cellIn(t,col,val,attrs){
+ if(col.t==='sel')return`<select ${attrs} aria-label="${esc(col.l)}"><option value=""></option>${col.o.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ if(col.t==='num')return`<input ${attrs} inputmode="decimal" value="${esc(val)}" aria-label="${esc(col.l)}">`;
+ return`<textarea ${attrs} rows="1" aria-label="${esc(col.l)}">${esc(val)}</textarea>`;
+}
+function fixedTable(t){
+ const c=T[t],d=D(t);
+ const head=`<tr><th>Nội dung</th>${c.unit?'<th>Đơn vị tính</th>':''}${c.cols.map(k=>`<th style="min-width:${k.w||7}em">${esc(k.l)}</th>`).join('')}</tr>`;
+ const body=c.rows.map(r=>{const rv=d.rows[r.k]||{};
+  const lb=r.ed?`<td class="lb">${esc(r.l.split('.')[0])}. <input data-t="${t}" data-r="${r.k}" data-c="_ten" value="${esc(rv._ten)}" placeholder="Ghi tên cơ sở dữ liệu" aria-label="Tên cơ sở dữ liệu"></td>`:`<td class="lb">${esc(r.l)}</td>`;
+  const un=c.unit?(r.ed?`<td><input data-t="${t}" data-r="${r.k}" data-c="_dv" value="${esc(rv._dv)}" placeholder="Đơn vị" aria-label="Đơn vị tính"></td>`:`<td class="u">${esc(r.u)}</td>`):'';
+  return`<tr>${lb}${un}${c.cols.map(col=>col.t==='auto'?`<td class="a" data-t="${t}" data-a="${r.k}|${col.k}"></td>`
+   :`<td class="${col.t==='num'?'n':''}" data-cell="${r.k}|${col.k}">${cellIn(t,col,rv[col.k]??'',`data-t="${t}" data-r="${r.k}" data-c="${col.k}"`)}${prevHint(t,r.k,col)}</td>`).join('')}</tr>`}).join('');
+ return`<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+function listTable(t){
+ const c=T[t],d=D(t),items=d.items;
+ const head=`<tr><th>STT</th>${c.cols.map(k=>`<th style="min-width:${k.w||8}em">${esc(k.l)}</th>`).join('')}<th><span class="sr" aria-label="Xóa"></span></th></tr>`;
+ const body=items.length?items.map((it,i)=>`<tr><td class="ix">${i+1}</td>${c.cols.map(col=>col.t==='auto'?`<td class="a" data-t="${t}" data-a="${it.id}|${col.k}"></td>`
+   :`<td class="${col.t==='num'?'n':''}" data-cell="${it.id}|${col.k}">${cellIn(t,col,it[col.k]??'',`data-t="${t}" data-i="${it.id}" data-c="${col.k}"`)}</td>`).join('')}<td><button class="del" data-act="del" data-t="${t}" data-i="${it.id}" aria-label="Xóa dòng ${i+1}">×</button></td></tr>`).join('')
+   :`<tr><td colspan="${c.cols.length+2}" style="padding:14px;color:var(--mute)">Chưa có dòng nào.</td></tr>`;
+ const src=c.carryFrom||t,pv=S.prev[src]?.items||[];
+ const full=c.max&&items.length>=c.max;
+ return`<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>
+ <div class="acts"><button class="btn" data-act="add" data-t="${t}"${full?' disabled':''}>Thêm dòng</button>${c.carry?`<button class="btn o" data-act="carry" data-t="${t}"${pv.length?'':' disabled'}>${esc(c.carryLabel)}${pv.length?` (${pv.length})`:''}</button>`:''}</div>
+ ${c.summary?`<div class="sum" id="sum-${t}"></div>`:''}`;
+}
+function section(t){
+ const c=T[t],d=D(t),q=c.fq==='q',offq=q&&S.P.m%3!==0;
+ return`<section class="tb" id="s-${t}">
+ <div class="meta"><span class="code">${esc(c.code)}</span><span class="fq${q?' q':''}">${FQ[c.fq]}</span><span>${esc(c.src)}</span></div>
+ <h2>${esc(c.title)}</h2>
+ ${c.note?`<p class="note">${esc(c.note)}</p>`:''}
+ ${offq?'<div class="offq">Tháng này không phải kỳ báo cáo quý (tháng 3, 6, 9, 12). Có thể để trống.</div>':''}
+ ${c.rows?fixedTable(t):listTable(t)}
+ <div class="foot">${c.gt?`<div><label for="gt-${t}">Giải trình (chỉ tiêu giảm, chênh lệch với số liệu hệ thống)</label><textarea id="gt-${t}" data-t="${t}" data-g="1">${esc(d.gt)}</textarea></div>`:'<div></div>'}
+ <label class="chk"><input type="checkbox" data-t="${t}" data-sb="1"${d.sobo?' checked':''}> Số liệu sơ bộ</label></div>
+ <ul class="w" id="w-${t}"></ul></section>`;
+}
+function refresh(t){
+ const c=T[t],d=D(t),sec=$('#s-'+t);if(!sec)return;
+ if(c.rows){const pd=S.prev[t];const g=dd=>{const f=(r,k)=>{const col=c.cols.find(x=>x.k===k);return col?.t==='auto'?col.f(f,r,pg):num(dd?.rows?.[r]?.[k])};return f};
+  const pg=pd?g(pd):()=>NaN,v=g(d);
+  sec.querySelectorAll('[data-a]').forEach(e=>{const[r,k]=e.dataset.a.split('|');const col=c.cols.find(x=>x.k===k);const x=col.f(v,r,pg);e.textContent=col.sign?sgn(x):fmt(x)});
+ }else sec.querySelectorAll('[data-a]').forEach(e=>{const[i,k]=e.dataset.a.split('|');const it=d.items.find(x=>x.id===i);const x=it?c.cols.find(y=>y.k===k).f(it,S.P):NaN;e.textContent=fmt(x)});
+ if(c.summary){const s=$('#sum-'+t);if(s)s.innerHTML=c.summary(d.items).map(([a,b])=>`<span>${a}: <b>${b}</b></span>`).join('')}
+ const ws=warns(t);
+ sec.querySelectorAll('td.bad').forEach(e=>e.classList.remove('bad'));
+ for(const w of ws)if(w.cell&&w.l==='b'){const e=sec.querySelector(`[data-cell="${w.cell[0]}|${w.cell[1]}"]`);e&&e.classList.add('bad')}
+ $('#w-'+t).innerHTML=ws.length?ws.map(w=>`<li class="${w.l==='i'?'i':''}">${esc(w.msg)}</li>`).join(''):'';
+ navCounts();
+}
+function navCounts(){for(const tb of TABS){const n=tb.t.reduce((s,t)=>s+warns(t).filter(w=>w.l==='b').length,0);const e=$('#c-'+tb.id);if(e){e.textContent=n;e.hidden=!n}}}
+function renderTabs(){
+ $('#tabs').innerHTML=TABS.map(tb=>`<button role="tab" id="tab-${tb.id}" data-tab="${tb.id}" aria-selected="${tb.id===S.tab}">${esc(tb.n)}<span class="cnt" id="c-${tb.id}" hidden></span></button>`).join('');
+}
+function renderView(){
+ const tb=TABS.find(x=>x.id===S.tab);
+ $('#view').innerHTML=tb.t.map(section).join('');
+ tb.t.forEach(refresh);navCounts();
+ document.querySelectorAll('#view textarea[data-c]').forEach(grow);
+}
+const grow=e=>{e.style.height='auto';e.style.height=Math.max(42,e.scrollHeight+2)+'px'};
+function banner(t,cls=''){$('#msg').innerHTML=t?`<div class="banner ${cls}">${t}</div>`:''}
+
+/* ---------- Sự kiện ---------- */
+function onEdit(e){
+ const el=e.target,t=el.dataset.t;if(!t||!T[t])return;const d=D(t);
+ if(el.dataset.sb){d.sobo=el.checked}
+ else if(el.dataset.g){d.gt=el.value}
+ else if(el.dataset.r){const r=el.dataset.r;(d.rows[r]||(d.rows[r]={}))[el.dataset.c]=el.value}
+ else if(el.dataset.i){const it=d.items.find(x=>x.id===el.dataset.i);if(!it)return;it[el.dataset.c]=el.value}
+ else return;
+ if(el.tagName==='TEXTAREA'&&el.dataset.c)grow(el);
+ refresh(t);save(t);
+}
+$('#view').addEventListener('input',onEdit);
+$('#view').addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onEdit(e)});
+$('#view').addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const t=b.dataset.t,c=T[t],d=D(t);
+ if(b.dataset.act==='add'){d.items.push({id:uid()})}
+ else if(b.dataset.act==='del'){const it=d.items.find(x=>x.id===b.dataset.i);
+  const filled=it&&Object.keys(it).some(k=>k!=='id'&&k!=='src'&&String(it[k]).trim());
+  if(filled&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Xóa?';b.style.color='var(--coral)';b.style.fontSize='14px';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='×';b.style.cssText=''}},3000);return}
+  d.items=d.items.filter(x=>x.id!==b.dataset.i)}
+ else if(b.dataset.act==='carry'){const pv=S.prev[c.carryFrom||t]?.items||[];const have=new Set(d.items.map(x=>x.src).filter(Boolean));
+  const add=c.carry(pv.map(it=>({...it,src:it.src&&!c.carryFrom?it.src:it.id}))).filter(it=>!have.has(it.src)).map(it=>({...it,id:uid()}));
+  d.items.push(...(c.max?add.slice(0,Math.max(0,c.max-d.items.length)):add));
+  if(!add.length){b.textContent='Đã chép hết';return}}
+ const y=scrollY;const sec=$('#s-'+t);const tmp=document.createElement('div');tmp.innerHTML=section(t);sec.replaceWith(tmp.firstElementChild);
+ refresh(t);document.querySelectorAll(`#s-${t} textarea[data-c]`).forEach(grow);scrollTo(0,y);save(t);
+});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;history.replaceState(null,'','#'+S.tab);
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===S.tab));renderView();scrollTo(0,0)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(x=>x.id===h)&&h!==S.tab){S.tab=h;renderTabs();renderView()}});
+const onPeriod=()=>loadPeriod(+$('#py').value,+$('#pm').value);
+$('#pm').addEventListener('change',onPeriod);$('#py').addEventListener('change',onPeriod);
+
+/* ---------- Tải dữ liệu ---------- */
+let loadSeq=0;
+async function loadPeriod(y,m){
+ await flushAll();
+ const seq=++loadSeq;S.P={y,m};S.p=pid(y,m);const pp=prevOf(S.P);
+ deadline();document.body.classList.add('busy');status('Đang tải…');
+ try{
+  const[a,b]=await Promise.all([fetchPeriod(S.p),fetchPeriod(pid(pp.y,pp.m))]);
+  if(seq!==loadSeq)return;
+  S.data=a;S.prev=b;status(S.mode==='db'?'Đã tải':'Lưu tạm trên trình duyệt này');
+  renderView();document.body.classList.remove('busy');
+ }catch(e){console.error(e);if(seq!==loadSeq)return;status('Lỗi tải');
+  banner('Không tải được số liệu kỳ này. Kiểm tra kết nối rồi chọn lại kỳ báo cáo.','err')}
+}
+const h=location.hash.slice(1);if(TABS.some(x=>x.id===h))S.tab=h;
+renderTabs();S.P={y:dy,m:dm};deadline();status('Đang kết nối…');
+
+function useLocal(standalone){if(S.mode!=='wait')return;S.mode='local';
+ banner(standalone?'Số liệu được lưu trên trình duyệt của máy này (mỗi máy, mỗi trình duyệt lưu riêng). Không xóa dữ liệu duyệt web để tránh mất số liệu.':'Chưa kết nối được kho lưu trữ chung: số liệu đang lưu tạm trên trình duyệt của máy này. Hãy đăng nhập Claude rồi tải lại trang để lưu chung cho cả phòng.','err');
+ loadPeriod(dy,dm)}
+const tm=setTimeout(useLocal,10000);
+const cl=window.claude;
+if(cl&&cl.use)cl.use('db').then(db=>{
+ if(!db){clearTimeout(tm);useLocal();return}
+ if(S.mode==='local'&&S.edited){banner('Kho lưu trữ chung đã sẵn sàng. Tải lại trang để chuyển sang lưu chung (số liệu vừa nhập vẫn còn trên máy này).','err');return}
+ clearTimeout(tm);S.db=db;S.mode='db';banner('');loadPeriod(+$('#py').value,+$('#pm').value);
+}).catch(()=>{clearTimeout(tm);useLocal()});
+else{clearTimeout(tm);useLocal(true)}
+}
+</script>
+</body>
+</html>
