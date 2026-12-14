@@ -8,7 +8,7 @@ Trang web tĩnh (một file `index.html`) để cán bộ Phòng Văn hóa - Xã
 - Cơ sở dữ liệu: Bảng 3.1 (Bảo trợ xã hội; thêm dòng khi phát sinh cơ sở dữ liệu khác)
 - Hạ tầng, hệ thống: Bảng 3.2 (theo quý), Bảng 3.3
 - Tổ Công nghệ số: Phụ lục 02B, mô hình tiêu biểu, khó khăn vướng mắc
-- Khoa học, công nghệ: bài toán lớn (Phụ lục 04)
+- KHCN, kinh phí: bài toán lớn (Phụ lục 04), Bảng 5.1 dự toán và giải ngân
 - Nhân lực CĐS: Bảng 6.2 (theo quý)
 
 `du-lieu-mau/YYYY-MM.json`: số liệu lấy từ báo cáo đã có; trang tự nạp vào những bảng chưa từng lưu của kỳ đó.

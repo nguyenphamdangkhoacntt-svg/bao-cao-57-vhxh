@@ -50,6 +50,7 @@ section.tb{margin-bottom:44px}
 table{border-collapse:collapse;width:100%;font-size:14px;background:var(--cell)}
 th,td{border:1px solid var(--line);vertical-align:top;text-align:left}
 th{background:var(--head);font-weight:600;padding:8px;font-size:13px;line-height:1.3}
+tr.tot td{background:var(--head)}
 td.lb{padding:8px;min-width:15em;line-height:1.35}
 td.u{padding:8px;color:var(--mute);white-space:nowrap}
 td.ix{padding:8px;text-align:center;color:var(--mute);width:3em}
@@ -130,7 +131,7 @@ const num=v=>{if(v==null)return NaN;let s=String(v).trim().replace(/\s/g,'');if(
   if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');
   return /^-?\d+(\.\d+)?$/.test(s)?+s:NaN};
 const ok=Number.isFinite;
-const fmt=x=>ok(x)?x.toLocaleString('vi-VN'):'';
+const fmt=x=>ok(x)?x.toLocaleString('vi-VN',{maximumFractionDigits:6}):'';
 const sgn=x=>ok(x)?(x>0?'+':'')+fmt(x):'';
 const uid=()=>Math.random().toString(36).slice(2,9);
 
@@ -194,6 +195,16 @@ mh:{code:'Kèm Phụ lục 02B',title:'Mô hình, cách làm tiêu biểu (tối
 kk:{code:'Kèm Phụ lục 02B',title:'Khó khăn, vướng mắc nổi bật (tối đa 05)',src:'Mục 4g',fq:'m',max:5,
  cols:[{k:'nd',l:'Khó khăn, vướng mắc',w:22},{k:'dx',l:'Đề xuất hướng xử lý',w:18}]},
 
+b51:{code:'Bảng 5.1',title:'Dự toán và giải ngân kinh phí (đơn vị: tỷ đồng)',src:'Phụ lục 04 · Mục 6a',fq:'m',
+ note:'Ghi theo đơn vị tỷ đồng, ví dụ 2,35 hoặc 0,889547. Khi dự toán thay đổi, ghi tại cột ghi chú tổng chi cân đối ngân sách địa phương và lý do thay đổi.',
+ cols:[{k:'dt',l:'Dự toán, kế hoạch vốn được giao',t:'num',prev:1},{k:'pb',l:'Đã phân bổ chi tiết',t:'num'},{k:'cpb',l:'Chưa phân bổ',t:'auto',f:(g,r)=>g(r,'dt')-g(r,'pb')},
+  {k:'gnt',l:'Giải ngân trong tháng',t:'num'},{k:'gnl',l:'Giải ngân lũy kế từ đầu năm',t:'num',prev:1},{k:'gc',l:'Ghi chú',t:'text',w:14}],
+ rows:[{k:'tx',l:'1. Chi thường xuyên'},{k:'dt',l:'2. Chi đầu tư'},{k:'tong',l:'Tổng cộng',tot:1}],
+ check(x){for(const r of['tx','dt']){x.le(r,'pb',r,'dt');x.le(r,'gnt',r,'gnl');x.le(r,'gnl',r,'dt');x.dec(r,'gnl');
+  for(const k of['dt','pb','gnt','gnl']){const a=x.v(r,k);if(ok(a)&&a>=1000)x.w(`${x.lab(r,k)}: ${fmt(a)} – đơn vị là tỷ đồng, có thể đang ghi theo đồng`,[r,k])}
+  const a=x.v(r,'gnl'),b=x.p(r,'gnl'),c=x.v(r,'gnt');
+  if(ok(a)&&ok(b)&&ok(c)&&Math.abs(b+c-a)>1e-6)x.w(`${x.lab(r,'gnl')} (${fmt(a)}) khác lũy kế tháng trước + giải ngân trong tháng (${fmt(b+c)})`,[r,'gnl'],'i')}}},
+
 bt:{code:'Phụ lục 04',title:'Bài toán lớn, sản phẩm khoa học, công nghệ trọng tâm',src:'Mục 5 · Chủ trì tổng hợp',fq:'m',
  note:'Mốc phải đạt và kết quả thực tế trong tháng; sản phẩm đã có, nơi thử nghiệm hoặc áp dụng, đối tượng thụ hưởng; kinh phí đã giải ngân; vướng mắc. Hằng tháng chỉ báo cáo bài toán có thay đổi, báo đầy đủ theo quý. Bài toán mới ở bước ban hành kế hoạch ghi “chưa có sản phẩm”.',
  carry:p=>p.map(it=>({...it,kq:'',vm:''})),carryLabel:'Chép danh sách từ tháng trước',
@@ -213,8 +224,13 @@ const TABS=[
  {id:'csdl',n:'Cơ sở dữ liệu',t:['b31']},
  {id:'hatang',n:'Hạ tầng, hệ thống',t:['b32','b33']},
  {id:'cnscd',n:'Tổ Công nghệ số',t:['p2b','mh','kk']},
- {id:'khcn',n:'Khoa học, công nghệ',t:['bt']},
+ {id:'khcn',n:'KHCN, kinh phí',t:['bt','b51']},
  {id:'nhanluc',n:'Nhân lực CĐS',t:['b62']}];
+/* Đọc giá trị số của bảng cố định: cột tự tính và dòng tổng cộng (r.tot) */
+const isTot=(c,r,col)=>c.rows.find(x=>x.k===r)?.tot&&(col.t==='num'||col.t==='auto');
+function fval(c,dd,pg){pg=pg||(()=>NaN);const h=(r,k)=>{const col=c.cols.find(x=>x.k===k);if(!col)return NaN;
+ if(isTot(c,r,col)){let s=NaN;for(const r2 of c.rows)if(!r2.tot){const v=h(r2.k,k);if(ok(v))s=(ok(s)?s:0)+v}return s}
+ return col.t==='auto'?col.f(h,r,pg):num(dd?.rows?.[r]?.[k])};return h}
 const FQ={m:'Hằng tháng',q:'Theo quý',e:'Khi phát sinh'};
 const ORDER=TABS.flatMap(x=>x.t);
 /* Bảng dạng lưới (dòng × cột) để Google Sheet trình bày dễ đọc */
@@ -222,12 +238,11 @@ function gridOf(t){
  const c=T[t],d=D(t),pd=S.prev[t],cv=(col,v)=>{const n=num(v);return (col.t==='num'||col.t==='auto')&&ok(n)?n:String(v??'')};
  const g=[[`${c.code}. ${c.title}${c.fq==='q'?' (theo quý)':''}`]];
  if(c.rows){
-  const f=dd=>{const h=(r,k)=>{const col=c.cols.find(x=>x.k===k);return col?.t==='auto'?col.f(h,r,pg):num(dd?.rows?.[r]?.[k])};return h};
-  const pg=pd?f(pd):()=>NaN,v=f(d);
+  const pg=pd?fval(c,pd):()=>NaN,v=fval(c,d,pg);
   g.push(['Nội dung',...(c.unit?['Đơn vị tính']:[]),...c.cols.map(x=>x.l)]);
   for(const r of c.rows){const rv=d.rows[r.k]||{};
    g.push([r.ed?`${r.l.split('.')[0]}. ${rv._ten||'Cơ sở dữ liệu khác'}`:r.l,...(c.unit?[r.ed?(rv._dv||''):r.u]:[]),
-    ...c.cols.map(col=>{if(col.t==='auto'){const x=col.f(v,r.k,pg);return ok(x)?x:''}return cv(col,rv[col.k])})])}
+    ...c.cols.map(col=>{if(col.t==='auto'||isTot(c,r.k,col)){const x=v(r.k,col.k);return ok(x)?x:''}return r.tot?'':cv(col,rv[col.k])})])}
  }else{
   g.push(['STT',...c.cols.map(x=>x.l)]);
   d.items.forEach((it,i)=>g.push([i+1,...c.cols.map(col=>{if(col.t==='auto'){const x=col.f(it,S.P);return ok(x)?x:''}return cv(col,it[col.k])})]));
@@ -313,12 +328,11 @@ function warns(t){
  const w=(msg,cell,l='b')=>out.push({msg,cell,l});
  if(c.rows){
   const raw=(dd,r,k)=>String(dd?.rows?.[r]?.[k]??'').trim();
-  const get=(dd,pg)=>(r,k)=>{const col=c.cols.find(x=>x.k===k);return col?.t==='auto'?col.f(get(dd,pg),r,pg||(()=>NaN)):num(raw(dd,r,k))};
-  const pg=pd?get(pd):()=>NaN,v=get(d,pg);
+  const pg=pd?fval(c,pd):()=>NaN,v=fval(c,d,pg);
   const rn=r=>{const row=c.rows.find(x=>x.k===r);return'Dòng '+row.l.split('.')[0]};
   const cn=k=>c.cols.find(x=>x.k===k).l;
   const lab=(r,k)=>`${rn(r)} – ${cn(k)}`;
-  for(const row of c.rows)for(const col of c.cols){if(col.t!=='num')continue;const s=raw(d,row.k,col.k);if(!s)continue;
+  for(const row of c.rows)for(const col of c.cols){if(col.t!=='num'||row.tot)continue;const s=raw(d,row.k,col.k);if(!s)continue;
    if(/%/.test(s))w(`${lab(row.k,col.k)}: ghi số lượng, không ghi tỷ lệ`,[row.k,col.k]);
    else if(!ok(num(s))&&!/chưa có số liệu/i.test(s))w(`${lab(row.k,col.k)}: “${s}” không phải là số`,[row.k,col.k]);
    else if(num(s)<0)w(`${lab(row.k,col.k)}: số âm`,[row.k,col.k])}
@@ -351,9 +365,9 @@ function fixedTable(t){
  const c=T[t],d=D(t);
  const head=`<tr><th>Nội dung</th>${c.unit?'<th>Đơn vị tính</th>':''}${c.cols.map(k=>`<th style="min-width:${k.w||7}em">${esc(k.l)}</th>`).join('')}</tr>`;
  const body=c.rows.map(r=>{const rv=d.rows[r.k]||{};
-  const lb=r.ed?`<td class="lb">${esc(r.l.split('.')[0])}. <input data-t="${t}" data-r="${r.k}" data-c="_ten" value="${esc(rv._ten)}" placeholder="Ghi tên cơ sở dữ liệu" aria-label="Tên cơ sở dữ liệu"></td>`:`<td class="lb">${esc(r.l)}</td>`;
+  const lb=r.tot?`<td class="lb"><b>${esc(r.l)}</b></td>`:r.ed?`<td class="lb">${esc(r.l.split('.')[0])}. <input data-t="${t}" data-r="${r.k}" data-c="_ten" value="${esc(rv._ten)}" placeholder="Ghi tên cơ sở dữ liệu" aria-label="Tên cơ sở dữ liệu"></td>`:`<td class="lb">${esc(r.l)}</td>`;
   const un=c.unit?(r.ed?`<td><input data-t="${t}" data-r="${r.k}" data-c="_dv" value="${esc(rv._dv)}" placeholder="Đơn vị" aria-label="Đơn vị tính"></td>`:`<td class="u">${esc(r.u)}</td>`):'';
-  return`<tr>${lb}${un}${c.cols.map(col=>col.t==='auto'?`<td class="a" data-t="${t}" data-a="${r.k}|${col.k}"></td>`
+  return`<tr${r.tot?' class="tot"':''}>${lb}${un}${c.cols.map(col=>col.t==='auto'||isTot(c,r.k,col)?`<td class="a" data-t="${t}" data-a="${r.k}|${col.k}"></td>`:r.tot?'<td></td>'
    :`<td class="${col.t==='num'?'n':''}" data-cell="${r.k}|${col.k}">${cellIn(t,col,rv[col.k]??'',`data-t="${t}" data-r="${r.k}" data-c="${col.k}"`)}${prevHint(t,r.k,col)}</td>`).join('')}</tr>`}).join('');
  return`<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
@@ -381,9 +395,8 @@ function section(t){
 }
 function refresh(t){
  const c=T[t],d=D(t),sec=$('#s-'+t);if(!sec)return;
- if(c.rows){const pd=S.prev[t];const g=dd=>{const f=(r,k)=>{const col=c.cols.find(x=>x.k===k);return col?.t==='auto'?col.f(f,r,pg):num(dd?.rows?.[r]?.[k])};return f};
-  const pg=pd?g(pd):()=>NaN,v=g(d);
-  sec.querySelectorAll('[data-a]').forEach(e=>{const[r,k]=e.dataset.a.split('|');const col=c.cols.find(x=>x.k===k);const x=col.f(v,r,pg);e.textContent=col.sign?sgn(x):fmt(x)});
+ if(c.rows){const pd=S.prev[t];const pg=pd?fval(c,pd):()=>NaN,v=fval(c,d,pg);
+  sec.querySelectorAll('[data-a]').forEach(e=>{const[r,k]=e.dataset.a.split('|');const col=c.cols.find(x=>x.k===k);const x=v(r,k);e.textContent=col.sign?sgn(x):fmt(x)});
  }else sec.querySelectorAll('[data-a]').forEach(e=>{const[i,k]=e.dataset.a.split('|');const it=d.items.find(x=>x.id===i);const x=it?c.cols.find(y=>y.k===k).f(it,S.P):NaN;e.textContent=fmt(x)});
  if(c.summary){const s=$('#sum-'+t);if(s)s.innerHTML=c.summary(d.items).map(([a,b])=>`<span>${a}: <b>${b}</b></span>`).join('')}
  const ws=warns(t);
