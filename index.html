@@ -288,7 +288,7 @@ const LK='vhxh57:';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LK+k)||'null')}catch{return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(LK+k,JSON.stringify(v))}catch{}};
 /* Google Sheet qua Apps Script. Dán địa chỉ Web App vào SHEET_URL để mọi máy dùng chung mà không phải nhập lại. */
-const SHEET_URL='';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbx-x6zFqT2_bhwi1eI1sWmJq1Kep4Iwc9SwyZ6DCKn-4I2QAofmvUdIvP0FQFSiSjHw/exec';
 const cfg=Object.assign({url:SHEET_URL,key:''},lsGet('cfg')||{});
 if(SHEET_URL&&!cfg.url)cfg.url=SHEET_URL;
 const cfgOk=()=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(cfg.url||'')&&!!cfg.key;
@@ -480,7 +480,8 @@ function useLocal(standalone){S.mode='local';$('#cfgBtn').hidden=false;
  banner(standalone?'Số liệu đang lưu trên trình duyệt của máy này (mỗi máy lưu riêng). Bấm “Lưu trữ” để kết nối Google Sheet dùng chung cho cả phòng.':'Chưa kết nối được kho lưu trữ chung: số liệu đang lưu tạm trên trình duyệt của máy này. Hãy đăng nhập Claude rồi tải lại trang, hoặc bấm “Lưu trữ” để kết nối Google Sheet.','err');
  loadPeriod(+$('#py').value,+$('#pm').value)}
 function fallback(standalone){if(S.mode!=='wait')return;$('#cfgBtn').hidden=false;
- if(cfgOk()){S.mode='sheet';banner('');loadPeriod(dy,dm)}else useLocal(standalone)}
+ if(cfgOk()){S.mode='sheet';banner('');loadPeriod(dy,dm)}else{useLocal(standalone);
+  if(SHEET_URL&&!cfg.key){$('#cfg').hidden=false;$('#cfgUrl').value=cfg.url;$('#cfgMsg').textContent='Nhập mã truy cập của phòng để lưu chung lên Google Sheet.';$('#cfgKey').focus()}}}
 const tm=setTimeout(()=>fallback(),10000);
 const cl=window.claude;
 if(cl&&cl.use)cl.use('db').then(db=>{

@@ -30,7 +30,7 @@ Trang nhập liệu trên GitHub Pages chỉ là giao diện. Để cả phòng 
 2. Dán URL ứng dụng web và mã truy cập, bấm **Kiểm tra và kết nối**.
 3. Mỗi máy, mỗi trình duyệt nhập một lần; lần sau trang tự nhớ.
 
-Không muốn ai phải dán URL: mở `index.html`, tìm dòng `const SHEET_URL='';`, dán URL vào giữa hai dấu nháy rồi đẩy lên GitHub. Khi đó cán bộ chỉ cần nhập mã truy cập.
+Địa chỉ Web App của phòng đã được gắn sẵn trong `index.html` (dòng `const SHEET_URL=...`), nên cán bộ chỉ cần nhập mã truy cập. Nếu tạo lại Web App với URL mới thì sửa dòng này.
 
 ## Số liệu nằm ở đâu
 
