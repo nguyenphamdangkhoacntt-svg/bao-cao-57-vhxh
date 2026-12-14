@@ -143,21 +143,18 @@ b22:{code:'Bảng 2.2',title:'Chi trả không dùng tiền mặt (dòng 4, 5)',
  rows:[{k:'r4',l:'4. Người có công và thân nhân',u:'Người'},{k:'r5',l:'5. Đối tượng bảo trợ xã hội, hưu trí xã hội',u:'Người'}],
  check(x){for(const r of['r4','r5']){x.le(r,'th',r,'lk');x.le(r,'lk',r,'phai');x.dec(r,'lk')}}},
 
-b61:{code:'Bảng 6.1',title:'Chỉ tiêu then chốt chưa có kết quả (dòng 3, 4)',src:'Phụ lục 05',fq:'m',gt:1,
- note:'Thống kê đơn vị, lĩnh vực, thủ tục chưa có kết quả (bằng 0), ghi tên tại cột tên. Dòng 4 báo cáo theo quý.',
- cols:[{k:'so',l:'Số TTHC/đơn vị chưa có kết quả',t:'num',prev:1},{k:'toan',l:'Giá trị toàn xã (tham khảo)',t:'num'},
-  {k:'tg',l:'Tăng (+)/giảm (–) so với tháng trước',t:'auto',f:(g,r,p)=>g(r,'so')-p(r,'so'),sign:1},
-  {k:'ten',l:'Tên TTHC/đơn vị chưa có kết quả',t:'text',w:14},{k:'bp',l:'Biện pháp trong tháng và kết quả',t:'text',w:14}],
- rows:[{k:'r3',l:'3. Đơn vị/lĩnh vực/TTHC chưa thực hiện chi trả an sinh xã hội không dùng tiền mặt'},{k:'r4',l:'4. Đơn vị chưa bảo đảm sóng, điện, trang thiết bị tối thiểu (theo quý)'}],
- check(x){for(const r of['r3','r4'])if(x.v(r,'so')>0&&!x.raw(r,'ten'))x.w(`${x.lab(r,'ten')}: cần ghi tên khi số chưa có kết quả lớn hơn 0`,[r,'ten'])}},
-
-b31:{code:'Bảng 3.1',title:'Cơ sở dữ liệu chuyên ngành',src:'Phụ lục 03 · Mục 4c · Chủ trì tổng hợp',fq:'m',unit:1,gt:1,
- note:'Các cơ quan, đơn vị cung cấp số liệu cơ sở dữ liệu thuộc lĩnh vực phụ trách; Phòng Văn hóa - Xã hội tổng hợp.',
- cols:[{k:'kl',l:'Khối lượng phải thực hiện',t:'num'},{k:'lk',l:'Đã đạt “đúng, đủ, sạch, sống” lũy kế',t:'num',prev:1},{k:'th',l:'Thực hiện trong tháng',t:'num'},
-  {k:'kn',l:'Đã kết nối CSDL quốc gia',t:'sel',o:CDS},{k:'cq',l:'Cơ quan cung cấp số liệu',t:'text',w:11}],
- rows:[{k:'dat',l:'1. Đất đai',u:'Thửa'},{k:'ks',l:'2. Hộ tịch: khai sinh',u:'Bản ghi'},{k:'kh',l:'3. Hộ tịch: kết hôn',u:'Bản ghi'},{k:'bt',l:'4. Bảo trợ xã hội',u:'Đối tượng'},
-  {k:'k1',l:'5. Cơ sở dữ liệu khác',ed:1},{k:'k2',l:'6. Cơ sở dữ liệu khác',ed:1}],
- check(x){for(const r of['dat','ks','kh','bt','k1','k2']){x.le(r,'th',r,'lk');x.le(r,'lk',r,'kl');x.dec(r,'lk')}}},
+b31:{code:'Bảng 3.1',title:'Cơ sở dữ liệu chuyên ngành',src:'Phụ lục 03 · Mục 4c',fq:'m',gt:1,
+ note:'Cơ sở dữ liệu thuộc lĩnh vực Phòng Văn hóa - Xã hội quản lý. Phát sinh cơ sở dữ liệu khác thì bấm “Thêm dòng”.',
+ addLabel:'Thêm cơ sở dữ liệu',
+ init:pv=>pv&&pv.length?pv.map(it=>({ten:it.ten,dv:it.dv,kl:it.kl,kn:it.kn,cq:it.cq})):[{ten:'Bảo trợ xã hội',dv:'Đối tượng',cq:'Phòng Văn hóa - Xã hội'}],
+ cols:[{k:'ten',l:'Cơ sở dữ liệu',w:13},{k:'dv',l:'Đơn vị tính',w:7},{k:'kl',l:'Khối lượng phải thực hiện',t:'num',w:7},{k:'lk',l:'Đã đạt “đúng, đủ, sạch, sống” lũy kế',t:'num',w:8},
+  {k:'th',l:'Thực hiện trong tháng',t:'num',w:7},{k:'kn',l:'Đã kết nối CSDL quốc gia',t:'sel',o:CDS,w:7},{k:'cq',l:'Cơ quan cung cấp số liệu',w:11}],
+ check(x){x.items.forEach((it,i)=>{const kl=num(it.kl),lk=num(it.lk),th=num(it.th),n=`Dòng ${i+1}${it.ten?' ('+it.ten+')':''}`;
+  if(ok(th)&&ok(lk)&&th>lk)x.w(`${n}: thực hiện trong tháng (${fmt(th)}) lớn hơn lũy kế (${fmt(lk)})`,[it.id,'th']);
+  if(ok(lk)&&ok(kl)&&lk>kl)x.w(`${n}: lũy kế (${fmt(lk)}) lớn hơn khối lượng phải thực hiện (${fmt(kl)})`,[it.id,'lk']);
+  if(!String(it.ten||'').trim()&&(it.kl||it.lk||it.th))x.w(`Dòng ${i+1}: chưa ghi tên cơ sở dữ liệu`,[it.id,'ten']);
+  const pi=(x.prev||[]).find(p=>String(p.ten||'').trim()&&p.ten===it.ten),pl=pi?num(pi.lk):NaN;
+  if(ok(lk)&&ok(pl)&&lk<pl)x.w(`${n}: lũy kế giảm so với tháng trước (${fmt(pl)} → ${fmt(lk)})${x.gt?' – đã có giải trình':' – cần ghi giải trình'}`,[it.id,'lk'],x.gt?'i':'b')})}},
 
 b32:{code:'Bảng 3.2',title:'Điều kiện hạ tầng tối thiểu',src:'Phụ lục 03 · Mục 4d · Chủ trì tổng hợp',fq:'q',gt:1,
  note:'Phòng Kinh tế cung cấp thông tin điện lưới; các cơ quan, đơn vị cung cấp thông tin trang thiết bị, kết nối mạng.',
@@ -203,58 +200,21 @@ bt:{code:'Phụ lục 04',title:'Bài toán lớn, sản phẩm khoa học, côn
  cols:[{k:'ten',l:'Bài toán, sản phẩm',w:14},{k:'moc',l:'Mốc phải đạt',w:10},{k:'kq',l:'Kết quả thực tế trong tháng',w:14},{k:'sp',l:'Sản phẩm đã có',w:11},
   {k:'noi',l:'Nơi thử nghiệm, áp dụng',w:10},{k:'dt',l:'Đối tượng thụ hưởng',w:10},{k:'kp',l:'Kinh phí đã giải ngân',w:8},{k:'vm',l:'Vướng mắc',w:12}]},
 
-b52:{code:'Bảng 5.2',title:'Dự án chưa được phân bổ vốn hoặc giải ngân chậm',src:'Phụ lục 04 · Mục 6b · Phối hợp Phòng Kinh tế',fq:'m',
- note:'Chỉ các dự án thuộc lĩnh vực khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số. Đơn vị: tỷ đồng.',
- carry:p=>p.map(it=>({...it})),carryLabel:'Chép dự án từ tháng trước',
- cols:[{k:'ten',l:'Tên dự án',w:14},{k:'cdt',l:'Chủ đầu tư',w:10},{k:'tm',l:'Tổng mức đầu tư',t:'num',w:7},{k:'vg',l:'Vốn giao năm',t:'num',w:7},{k:'gn',l:'Đã giải ngân',t:'num',w:7},
-  {k:'buoc',l:'Bước đang dừng',t:'sel',o:['Chủ trương','Thẩm định','Phê duyệt','Lựa chọn nhà thầu','Thanh toán'],w:9},{k:'cq',l:'Cơ quan đang xử lý hồ sơ',w:10},
-  {k:'nd',l:'Số ngày ở bước hiện tại',t:'num',w:6},{k:'dx',l:'Đề xuất',t:'sel',o:['Tiếp tục','Điều chỉnh','Dừng'],w:8}],
- check(x){x.items.forEach((it,i)=>{const gn=num(it.gn),vg=num(it.vg),tm=num(it.tm);
-  if(ok(gn)&&ok(vg)&&gn>vg)x.w(`Dòng ${i+1}: đã giải ngân lớn hơn vốn giao năm`,[it.id,'gn']);
-  if(ok(vg)&&ok(tm)&&vg>tm)x.w(`Dòng ${i+1}: vốn giao năm lớn hơn tổng mức đầu tư`,[it.id,'vg'])})}},
-
 b62:{code:'Bảng 6.2',title:'Nhân lực chuyển đổi số',src:'Phụ lục 05 · Mục 6c · Chủ trì tổng hợp',fq:'q',
  note:'Phòng Kinh tế cung cấp số liệu kinh phí thực hiện chế độ theo Nghị định 179/2025/NĐ-CP; Công an xã và các đơn vị cung cấp thông tin nhân lực thuộc phạm vi quản lý.',
  cols:[{k:'bc',l:'Biên chế được giao',t:'num'},{k:'bt',l:'Đã bố trí',t:'num',prev:1},{k:'thieu',l:'Còn thiếu',t:'auto',f:(g,r)=>g(r,'bc')-g(r,'bt')},{k:'dk',l:'Dự kiến tuyển dụng trong quý tới',t:'num'},{k:'ld',l:'Lý do chưa bố trí đủ',t:'text',w:16}],
  rows:[{k:'r1',l:'Nhân lực chuyển đổi số cấp xã'}],
  check(x){x.le('r1','bt','r1','bc');if(x.v('r1','thieu')>0&&!x.raw('r1','ld'))x.w('Còn thiếu nhân lực: cần ghi lý do chưa bố trí đủ',['r1','ld'])}},
 
-b71:{code:'Bảng 7.1',title:'Điểm nghẽn thuộc lĩnh vực phụ trách',src:'Phụ lục 06 · Mục 7',fq:'m',
- note:'Ghi cả điểm nghẽn đã báo các tháng trước nhưng chưa xong; chỉ cập nhật việc đã làm, không nhắc lại nguyên nhân. Chỉ ghi “Đã xong” khi có văn bản, quyết định hoặc kết quả đã giải quyết. Điểm nghẽn thuộc thẩm quyền xã báo cáo kết quả tự xử lý, không kiến nghị lên tỉnh.',
- carry:p=>p.filter(it=>it.kq!=='Đã xong').map(it=>({...it,dl:'',kq:''})),carryLabel:'Chép điểm nghẽn chưa xong từ tháng trước',
- cols:[{k:'nd',l:'Điểm nghẽn (quy định, hệ thống hoặc địa bàn đang vướng)',w:18},{k:'tq',l:'Thẩm quyền xử lý',t:'sel',o:['Xã','Tỉnh','Trung ương'],w:8},
-  {k:'ps',l:'Phát sinh từ tháng (tháng/năm)',w:7},{k:'st',l:'Số tháng tồn đọng',t:'auto',f:(it,P)=>{const m=String(it.ps||'').match(/(\d{1,2})\s*[\/.-]\s*(\d{4})/);return m?(P.y-+m[2])*12+(P.m-+m[1]):NaN}},
-  {k:'dl',l:'Việc đã làm trong tháng',w:16},{k:'kq',l:'Kết quả',t:'sel',o:['Đã xong','Đang chờ','Quá hạn'],w:8}],
- summary:it=>[['Tổng số',it.length],['Đã xong',it.filter(i=>i.kq==='Đã xong').length],['Đang chờ',it.filter(i=>i.kq==='Đang chờ').length],['Quá hạn',it.filter(i=>i.kq==='Quá hạn').length]],
- check(x){x.items.forEach((it,i)=>{if(it.kq==='Đã xong'&&!String(it.dl||'').trim())x.w(`Dòng ${i+1}: ghi “Đã xong” cần nêu văn bản, quyết định hoặc kết quả đã giải quyết`,[it.id,'dl']);
-  if(it.ps&&!/(\d{1,2})\s*[\/.-]\s*(\d{4})/.test(it.ps))x.w(`Dòng ${i+1}: ghi tháng phát sinh dạng tháng/năm, ví dụ 10/2026`,[it.id,'ps'])})}},
-
-b72:{code:'Bảng 7.2',title:'Kiến nghị với tỉnh',src:'Phụ lục 06 · Mục 7',fq:'m',
- note:'Chỉ ghi kiến nghị mới hoặc chưa được giải quyết; kiến nghị đã gửi thì ghi rõ văn bản đã gửi. Không ghi kiến nghị chung không gắn với địa phương.',
- carry:p=>p.filter(it=>it.tt!=='Đã trả lời').map(it=>({...it,tt:'Chưa trả lời',st:String((num(it.st)||0)+1)})),carryLabel:'Chép kiến nghị chưa được trả lời',
- cols:[{k:'nd',l:'Nội dung kiến nghị',w:16},{k:'cq',l:'Cơ quan có thẩm quyền',w:10},{k:'sp',l:'Sản phẩm mong muốn',w:11},{k:'th',l:'Thời hạn đề nghị',w:7},
-  {k:'vb',l:'Văn bản đã gửi (số, ngày)',w:9},{k:'tt',l:'Tình trạng',t:'sel',o:['Đã trả lời','Chưa trả lời'],w:8},{k:'st',l:'Số tháng tồn đọng',t:'num',w:5}]},
-
-b73:{code:'Bảng 7.3',title:'Đối chiếu cam kết tháng trước',src:'Phụ lục 06 · Mục 8a',fq:'m',
- carry:null,carryLabel:'Lấy cam kết đã ghi ở tháng trước',
- cols:[{k:'ck',l:'Cam kết tại báo cáo tháng trước',w:18},{k:'kq',l:'Kết quả',t:'sel',o:['Đạt','Chưa đạt'],w:7},{k:'sp',l:'Sản phẩm, số liệu đạt được',w:14},{k:'ld',l:'Lý do chưa đạt và thời hạn mới',w:14}],
- check(x){x.items.forEach((it,i)=>{if(it.kq==='Chưa đạt'&&!String(it.ld||'').trim())x.w(`Dòng ${i+1}: chưa đạt cần ghi lý do và thời hạn mới`,[it.id,'ld']);
-  if(it.kq==='Đạt'&&!String(it.sp||'').trim())x.w(`Dòng ${i+1}: đạt cần ghi sản phẩm, số liệu cụ thể`,[it.id,'sp'])})}},
-
-ck:{code:'Mục 8b',title:'Nhiệm vụ trọng tâm tháng tiếp theo (02–03 kết quả)',src:'Sẽ chuyển sang Bảng 7.3 của tháng sau',fq:'m',max:3,
- cols:[{k:'sp',l:'Kết quả, sản phẩm cụ thể',w:20},{k:'th',l:'Thời hạn',w:8},{k:'cq',l:'Cơ quan, người chịu trách nhiệm',w:12}]}
 };
-T.b73.carryFrom='ck';
-T.b73.carry=p=>p.filter(it=>it.sp).map(it=>({ck:`${it.sp}${it.th?' – hạn '+it.th:''}${it.cq?' – '+it.cq:''}`,kq:'',sp:'',ld:'',src:it.id}));
 
 const TABS=[
- {id:'da06',n:'Đề án 06',t:['b22','b61']},
+ {id:'da06',n:'Đề án 06',t:['b22']},
  {id:'csdl',n:'Cơ sở dữ liệu',t:['b31']},
  {id:'hatang',n:'Hạ tầng, hệ thống',t:['b32','b33']},
  {id:'cnscd',n:'Tổ Công nghệ số',t:['p2b','mh','kk']},
- {id:'khcn',n:'KHCN, dự án',t:['bt','b52']},
- {id:'nhanluc',n:'Nhân lực CĐS',t:['b62']},
- {id:'diemnghen',n:'Điểm nghẽn, cam kết',t:['b71','b72','b73','ck']}];
+ {id:'khcn',n:'Khoa học, công nghệ',t:['bt']},
+ {id:'nhanluc',n:'Nhân lực CĐS',t:['b62']}];
 const FQ={m:'Hằng tháng',q:'Theo quý',e:'Khi phát sinh'};
 const ORDER=TABS.flatMap(x=>x.t);
 /* Bảng dạng lưới (dòng × cột) để Google Sheet trình bày dễ đọc */
@@ -280,7 +240,7 @@ function gridOf(t){
 
 /* ---------- Trạng thái ---------- */
 const S={p:null,P:null,data:{},prev:{},tab:TABS[0].id,db:null,mode:'wait',edited:false};
-const blank=t=>T[t].rows?{rows:{},gt:'',sobo:false}:{items:[],gt:'',sobo:false};
+const blank=t=>T[t].rows?{rows:{},gt:'',sobo:false}:{items:T[t].init?T[t].init(S.prev[t]?.items).map(it=>({...it,id:uid()})):[],gt:'',sobo:false};
 const D=t=>S.data[t]||(S.data[t]=blank(t));
 const pid=(y,m)=>`${y}-${String(m).padStart(2,'0')}`;
 const prevOf=P=>P.m===1?{y:P.y-1,m:12}:{y:P.y,m:P.m-1};
@@ -372,7 +332,7 @@ function warns(t){
   const items=d.items||[];
   if(c.max&&items.length>c.max)w(`Chỉ ghi tối đa ${c.max} dòng (đang có ${items.length})`,null);
   items.forEach((it,i)=>c.cols.forEach(col=>{if(col.t==='num'){const s=String(it[col.k]||'').trim();if(s&&!ok(num(s)))w(`Dòng ${i+1} – ${col.l}: “${s}” không phải là số`,[it.id,col.k])}}));
-  c.check?.({items,w});
+  c.check?.({items,w,prev:pd?.items,gt:String(d.gt||'').trim()});
  }
  return out;
 }
@@ -407,7 +367,7 @@ function listTable(t){
  const src=c.carryFrom||t,pv=S.prev[src]?.items||[];
  const full=c.max&&items.length>=c.max;
  return`<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>
- <div class="acts"><button class="btn" data-act="add" data-t="${t}"${full?' disabled':''}>Thêm dòng</button>${c.carry?`<button class="btn o" data-act="carry" data-t="${t}"${pv.length?'':' disabled'}>${esc(c.carryLabel)}${pv.length?` (${pv.length})`:''}</button>`:''}</div>
+ <div class="acts"><button class="btn" data-act="add" data-t="${t}"${full?' disabled':''}>${esc(c.addLabel||'Thêm dòng')}</button>${c.carry?`<button class="btn o" data-act="carry" data-t="${t}"${pv.length?'':' disabled'}>${esc(c.carryLabel)}${pv.length?` (${pv.length})`:''}</button>`:''}</div>
  ${c.summary?`<div class="sum" id="sum-${t}"></div>`:''}`;
 }
 function section(t){
@@ -486,12 +446,22 @@ let loadSeq=0;
 async function loadPeriod(y,m){
  await flushAll();
  const seq=++loadSeq;S.P={y,m};S.p=pid(y,m);const pp=prevOf(S.P);
- deadline();document.body.classList.add('busy');status('Đang tải…');
+ deadline();document.body.classList.add('busy');status('Đang tải…');if(S.mode==='sheet')banner('');
  try{
   const[a,b]=await Promise.all([fetchPeriod(S.p),fetchPeriod(pid(pp.y,pp.m))]);
   if(seq!==loadSeq)return;
-  S.data=a;S.prev=b;status(S.mode==='db'?'Đã tải':'Lưu tạm trên trình duyệt này');
+  /* Bảng 3.1 cũ lưu theo dòng cố định: đổi sang danh sách có thể thêm dòng */
+  const B31={dat:['Đất đai','Thửa'],ks:['Hộ tịch: khai sinh','Bản ghi'],kh:['Hộ tịch: kết hôn','Bản ghi'],bt:['Bảo trợ xã hội','Đối tượng']};
+  for(const o of[a,b])if(o.b31&&o.b31.rows&&!o.b31.items){const r=o.b31.rows;
+   o.b31={items:Object.keys(r).filter(k=>Object.values(r[k]).some(v=>String(v).trim())).map(k=>({id:uid(),ten:B31[k]?.[0]||r[k]._ten||'',dv:B31[k]?.[1]||r[k]._dv||'',kl:r[k].kl,lk:r[k].lk,th:r[k].th,kn:r[k].kn,cq:r[k].cq})),gt:o.b31.gt||'',sobo:!!o.b31.sobo}}
+  /* Số liệu lấy từ báo cáo đã có (du-lieu-mau/YYYY-MM.json): chỉ nạp vào bảng chưa từng lưu */
+  let nap=[];
+  if(S.mode!=='db')try{const r=await fetch(`du-lieu-mau/${S.p}.json`,{cache:'no-store'});
+   if(r.ok){const m=await r.json();nap=Object.keys(m).filter(t=>T[t]&&!a[t]&&m[t]&&typeof m[t]==='object');for(const t of nap)a[t]=m[t]}}catch(e){}
+  if(seq!==loadSeq)return;
+  S.data=a;S.prev=b;status(S.mode==='db'?'Đã tải':S.mode==='sheet'?'Đã tải từ Google Sheet':'Lưu tạm trên trình duyệt này');
   renderView();document.body.classList.remove('busy');
+  if(nap.length){nap.forEach(save);banner(`Đã nạp số liệu tháng ${S.P.m}/${S.P.y} lấy từ báo cáo vào ${nap.length} bảng${S.mode==='sheet'?' và lưu lên Google Sheet':''}. Kiểm tra lại các ô viền đỏ.`)}
  }catch(e){console.error(e);if(seq!==loadSeq)return;status('Lỗi tải');
   banner('Không tải được số liệu kỳ này. Kiểm tra kết nối rồi chọn lại kỳ báo cáo.','err')}
 }

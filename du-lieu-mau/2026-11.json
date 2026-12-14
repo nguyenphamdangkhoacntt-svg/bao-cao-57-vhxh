@@ -1,0 +1,195 @@
+{
+ "b22": {
+  "rows": {
+   "r4": {
+    "phai": "65",
+    "lk": "34",
+    "th": "34%",
+    "ht": "15/10/2026 đến 14/11/2026"
+   },
+   "r5": {
+    "phai": "191",
+    "lk": "554",
+    "th": "65,52%",
+    "ht": "15/10/2026 đến 14/11/2026"
+   }
+  },
+  "gt": "",
+  "sobo": false
+ },
+ "b31": {
+  "items": [
+   {
+    "id": "n11b31a",
+    "ten": "Bảo trợ xã hội",
+    "dv": "Đối tượng",
+    "kl": "472",
+    "lk": "361",
+    "th": "5",
+    "kn": "Có",
+    "cq": "Trung tâm phục vụ hành chính công xã"
+   }
+  ],
+  "gt": "",
+  "sobo": false
+ },
+ "b32": {
+  "rows": {
+   "r1": {
+    "dau": "0",
+    "xl": "0"
+   },
+   "r2": {
+    "dau": "0",
+    "xl": "0"
+   },
+   "r3": {
+    "dau": "0",
+    "xl": "0"
+   },
+   "r4": {
+    "dau": "0",
+    "xl": "0"
+   }
+  },
+  "gt": "",
+  "sobo": false
+ },
+ "b33": {
+  "rows": {
+   "r1": {
+    "sl": "2",
+    "gc": "Hệ thống thông tin điều hành tác nghiệp các cơ quan Đảng; Hệ thống mạng nội bộ của UBND xã"
+   },
+   "r2": {
+    "sl": "1",
+    "gc": "Hệ thống mạng nội bộ của UBND xã"
+   },
+   "r3": {
+    "sl": "0"
+   },
+   "r4": {
+    "sl": "0"
+   },
+   "r5": {
+    "sl": "0"
+   },
+   "r5a": {
+    "sl": "0"
+   }
+  },
+  "gt": "",
+  "sobo": false
+ },
+ "b62": {
+  "rows": {
+   "r1": {
+    "bc": "2",
+    "bt": "2",
+    "ld": "Bố trí 02 hợp đồng chuyển đổi số chuyên trách (Văn phòng Đảng ủy 01, Phòng Văn hóa - Xã hội 01); chưa có chủ trương của tỉnh tuyển dụng công chức"
+   }
+  },
+  "gt": "",
+  "sobo": false
+ },
+ "bt": {
+  "items": [
+   {
+    "id": "n110",
+    "ten": "Bài toán số 1: Xây dựng phát triển hạ tầng số của xã",
+    "kq": "Đã đầu tư 01 bảng LED điện tử, 02 thiết bị polycom nâng cấp hệ thống hội nghị trực tuyến, 01 máy in, 01 máy scan, 01 máy đọc thẻ CCCD, 01 máy ghi hình phục vụ định danh điện tử",
+    "sp": "Bảng LED điện tử; thiết bị hội nghị trực tuyến; máy đọc thẻ CCCD, máy ghi hình định danh điện tử",
+    "vm": "Đang lắp đặt wifi tại công viên; đang thực hiện quy trình đầu tư máy tính, máy in cho khối Đảng, Đoàn thể"
+   },
+   {
+    "id": "n111",
+    "ten": "Bài toán số 2: Xây dựng nền tảng cơ sở dữ liệu quản lý Nhà nước trên địa bàn xã",
+    "kq": "94/95 chỉ tiêu đã ghi nhận có dữ liệu (98,9%); dữ liệu hộ gia đình đã cập nhật 2.801/2.827 hộ (99,08%)"
+   }
+  ],
+  "gt": "",
+  "sobo": false
+ },
+ "p2b": {
+  "rows": {
+   "r1": {
+    "cn": "6"
+   },
+   "r2": {
+    "cn": "6"
+   },
+   "r3": {
+    "cn": "6",
+    "gc": "Kiêm nhiệm Tổ công tác ĐA06"
+   },
+   "r4": {
+    "cn": "6"
+   },
+   "r5": {
+    "cn": "54"
+   },
+   "r6": {
+    "cn": "54"
+   },
+   "r7": {
+    "cn": "6"
+   },
+   "r8": {
+    "cn": "0"
+   },
+   "r9": {
+    "cn": "8"
+   },
+   "r10": {
+    "cn": "250"
+   },
+   "r11": {
+    "cn": "3435"
+   },
+   "r12": {
+    "cn": "3423"
+   },
+   "r13": {
+    "cn": "1540"
+   },
+   "r14": {
+    "cn": "1540"
+   },
+   "r15": {
+    "cn": "976"
+   },
+   "r16": {
+    "cn": "976"
+   },
+   "r17": {
+    "cn": "371",
+    "gc": "Thiếu thông tin định danh cá nhân cha và mẹ"
+   },
+   "r18": {
+    "cn": "371"
+   },
+   "r19": {
+    "cn": "29"
+   },
+   "r20": {
+    "cn": "976"
+   },
+   "r21": {
+    "cn": "1",
+    "gc": "Mô hình 01-10"
+   },
+   "r22": {
+    "cn": "30"
+   },
+   "r23": {
+    "cn": "30"
+   },
+   "r24": {
+    "cn": "156.000.000",
+    "gc": "Dự toán được giao đầu năm 156 triệu đồng; nhu cầu sau sắp xếp các ấp là 114 triệu đồng"
+   }
+  },
+  "gt": "",
+  "sobo": false
+ }
+}
