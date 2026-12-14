@@ -16,4 +16,7 @@ Trang web tĩnh (một file `index.html`) để cán bộ Phòng Văn hóa - Xã
 
 Mở `index.html` bằng trình duyệt, hoặc bật GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root).
 
-Khi chạy ngoài Claude, số liệu được lưu trong trình duyệt của từng máy (localStorage), không chia sẻ giữa các máy.
+## Lưu trữ
+
+- **Google Sheet (dùng chung cả phòng):** làm theo [HUONG_DAN_GOOGLE_SHEET.md](HUONG_DAN_GOOGLE_SHEET.md), mã máy chủ ở [apps-script/Code.gs](apps-script/Code.gs).
+- **Chưa kết nối:** số liệu lưu trong trình duyệt của từng máy (localStorage), không chia sẻ giữa các máy.

@@ -80,7 +80,15 @@ ul.w li.i{border-color:var(--line);background:var(--head);color:var(--mute)}
 ul.w li.okk{border-color:var(--g);background:var(--g2)}
 .banner{border-radius:8px;padding:10px 14px;margin-bottom:20px;font-size:14px;background:var(--g2)}
 .banner.err{background:light-dark(#fff1ee,#2b1915);border-left:4px solid var(--coral)}
-.busy main{opacity:.5;pointer-events:none}
+.busy #view{opacity:.5;pointer-events:none}
+.top .btn.o{color:#fff;border-color:#ffffff66;background:#ffffff14}
+.cfg{border:2px solid var(--g);border-radius:12px;padding:18px 20px;margin-bottom:24px}
+.cfg h2{font-size:22px;margin-bottom:4px}
+.cfgrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.cfgrow label{font-size:14px;font-weight:600;display:block}
+.cfgrow input{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--cell);color:inherit}
+#cfgMsg{align-self:center;font-size:14px}
+@media(max-width:700px){.cfgrow{grid-template-columns:1fr}}
 @media(max-width:700px){.foot{grid-template-columns:1fr}#status{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -96,12 +104,23 @@ ul.w li.okk{border-color:var(--g);background:var(--g2)}
       <label for="pm">Kỳ báo cáo tháng</label>
       <select id="pm"></select>
       <select id="py" aria-label="Năm"></select>
+      <button class="btn o" id="cfgBtn" hidden>Lưu trữ</button>
     </div>
     <div class="dl" id="dl"></div>
   </div>
 </header>
 <nav class="tabs"><div class="wrap" id="tabs" role="tablist"></div></nav>
-<main><div class="wrap"><div id="msg"></div><div id="view"></div></div></main>
+<main><div class="wrap">
+<section id="cfg" class="cfg" hidden>
+  <h2>Lưu trữ chung trên Google Sheet</h2>
+  <p class="note">Dán địa chỉ Web App (Google Apps Script) và mã truy cập do người quản lý cung cấp. Mỗi máy chỉ cần nhập một lần. Hướng dẫn tạo: <a href="https://github.com/nguyenphamdangkhoacntt-svg/bao-cao-57-vhxh/blob/main/HUONG_DAN_GOOGLE_SHEET.md">HUONG_DAN_GOOGLE_SHEET.md</a></p>
+  <div class="cfgrow">
+    <label>Địa chỉ Web App<input id="cfgUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></label>
+    <label>Mã truy cập<input id="cfgKey" type="password" autocomplete="off"></label>
+  </div>
+  <div class="acts"><button class="btn" id="cfgSave">Kiểm tra và kết nối</button><button class="btn o" id="cfgLocal">Dùng lưu trên máy này</button><span id="cfgMsg"></span></div>
+</section>
+<div id="msg"></div><div id="view"></div></div></main>
 
 <script>
 {
@@ -268,9 +287,23 @@ const status=t=>{const e=$('#status');if(e)e.textContent=t};
 const LK='vhxh57:';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LK+k)||'null')}catch{return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(LK+k,JSON.stringify(v))}catch{}};
+/* Google Sheet qua Apps Script. Dán địa chỉ Web App vào SHEET_URL để mọi máy dùng chung mà không phải nhập lại. */
+const SHEET_URL='';
+const cfg=Object.assign({url:SHEET_URL,key:''},lsGet('cfg')||{});
+if(SHEET_URL&&!cfg.url)cfg.url=SHEET_URL;
+const cfgOk=()=>/^https:\/\/script\.google\.com\/.+\/exec$/.test(cfg.url||'')&&!!cfg.key;
+const apiErr=j=>Object.assign(new Error(j&&j.error||'loi'),{code:j&&j.error||'loi'});
+async function apiGet(q){
+ const u=new URL(cfg.url);for(const k in q)u.searchParams.set(k,q[k]);u.searchParams.set('key',cfg.key);
+ const j=await (await fetch(u)).json();if(!j.ok)throw apiErr(j);return j}
+async function apiPost(b){
+ const j=await (await fetch(cfg.url,{method:'POST',body:JSON.stringify({...b,key:cfg.key})})).json();if(!j.ok)throw apiErr(j);return j}
 async function fetchPeriod(p){
  const out={};
- if(S.mode==='db'){
+ if(S.mode==='sheet'){
+  const j=await apiGet({action:'get',period:p});
+  for(const t in j.data||{})if(T[t]&&j.data[t]&&typeof j.data[t]==='object')out[t]=j.data[t];
+ }else if(S.mode==='db'){
   const q=await S.db.collection('bc').where('period','==',p).get();
   for(const s of q.docs){const d=s.data();if(d&&T[d.t])out[d.t]=JSON.parse(JSON.stringify(d.d||{}))}
  }else for(const t in T){const v=lsGet(p+'_'+t);if(v)out[t]=v}
@@ -281,12 +314,14 @@ function save(t){S.edited=true;clearTimeout(timers[t]);status('Đang lưu…');t
 function flush(t){
  clearTimeout(timers[t]);delete timers[t];
  const p=S.p,body={period:p,t,d:JSON.parse(JSON.stringify(D(t))),at:Date.now()};
- if(S.mode!=='db'){lsSet(p+'_'+t,body.d);status('Đã lưu trên trình duyệt này');return Promise.resolve()}
- const ref=S.db.doc(`bc/${p}_${t}`);
- chain[t]=(chain[t]||Promise.resolve()).then(()=>ref.set(body)).then(()=>{
-  const n=new Date();status(`Đã lưu lúc ${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`)
- }).catch(e=>{status('Lỗi lưu – thử lại');console.error(e);
-  if(e&&e.code==='invalid_argument')banner('Tài khoản này chỉ có quyền xem, không lưu được số liệu.','err')});
+ if(S.mode==='local'){lsSet(p+'_'+t,body.d);status('Đã lưu trên trình duyệt này');return Promise.resolve()}
+ const write=S.mode==='db'?()=>S.db.doc(`bc/${p}_${t}`).set(body):()=>apiPost({action:'save',period:p,t,d:body.d});
+ chain[t]=(chain[t]||Promise.resolve()).then(write).then(()=>{
+  const n=new Date();status(`Đã lưu${S.mode==='sheet'?' lên Google Sheet':''} lúc ${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`)
+ }).catch(e=>{status('Lỗi lưu – sửa lại một ô để lưu lại');console.error(e);
+  if(e&&e.code==='invalid_argument')banner('Tài khoản này chỉ có quyền xem, không lưu được số liệu.','err');
+  else if(e&&e.code==='sai_ma')banner('Mã truy cập Google Sheet không đúng. Bấm nút “Lưu trữ” để nhập lại.','err');
+  else banner('Chưa lưu được lên Google Sheet (mất mạng hoặc Web App lỗi). Số liệu trên màn hình vẫn còn; khi có mạng, sửa lại một ô để lưu lại.','err')});
  return chain[t];
 }
 const flushAll=()=>Promise.all(Object.keys(timers).map(flush));
@@ -441,17 +476,31 @@ async function loadPeriod(y,m){
 const h=location.hash.slice(1);if(TABS.some(x=>x.id===h))S.tab=h;
 renderTabs();S.P={y:dy,m:dm};deadline();status('Đang kết nối…');
 
-function useLocal(standalone){if(S.mode!=='wait')return;S.mode='local';
- banner(standalone?'Số liệu được lưu trên trình duyệt của máy này (mỗi máy, mỗi trình duyệt lưu riêng). Không xóa dữ liệu duyệt web để tránh mất số liệu.':'Chưa kết nối được kho lưu trữ chung: số liệu đang lưu tạm trên trình duyệt của máy này. Hãy đăng nhập Claude rồi tải lại trang để lưu chung cho cả phòng.','err');
- loadPeriod(dy,dm)}
-const tm=setTimeout(useLocal,10000);
+function useLocal(standalone){S.mode='local';$('#cfgBtn').hidden=false;
+ banner(standalone?'Số liệu đang lưu trên trình duyệt của máy này (mỗi máy lưu riêng). Bấm “Lưu trữ” để kết nối Google Sheet dùng chung cho cả phòng.':'Chưa kết nối được kho lưu trữ chung: số liệu đang lưu tạm trên trình duyệt của máy này. Hãy đăng nhập Claude rồi tải lại trang, hoặc bấm “Lưu trữ” để kết nối Google Sheet.','err');
+ loadPeriod(+$('#py').value,+$('#pm').value)}
+function fallback(standalone){if(S.mode!=='wait')return;$('#cfgBtn').hidden=false;
+ if(cfgOk()){S.mode='sheet';banner('');loadPeriod(dy,dm)}else useLocal(standalone)}
+const tm=setTimeout(()=>fallback(),10000);
 const cl=window.claude;
 if(cl&&cl.use)cl.use('db').then(db=>{
- if(!db){clearTimeout(tm);useLocal();return}
- if(S.mode==='local'&&S.edited){banner('Kho lưu trữ chung đã sẵn sàng. Tải lại trang để chuyển sang lưu chung (số liệu vừa nhập vẫn còn trên máy này).','err');return}
- clearTimeout(tm);S.db=db;S.mode='db';banner('');loadPeriod(+$('#py').value,+$('#pm').value);
-}).catch(()=>{clearTimeout(tm);useLocal()});
-else{clearTimeout(tm);useLocal(true)}
+ if(!db){clearTimeout(tm);fallback();return}
+ if(S.mode!=='wait'&&S.edited){banner('Kho lưu trữ của Claude đã sẵn sàng. Tải lại trang để chuyển sang lưu chung.','err');return}
+ clearTimeout(tm);S.db=db;S.mode='db';$('#cfgBtn').hidden=true;$('#cfg').hidden=true;banner('');loadPeriod(+$('#py').value,+$('#pm').value);
+}).catch(()=>{clearTimeout(tm);fallback()});
+else{clearTimeout(tm);fallback(true)}
+
+/* ---------- Cài đặt Google Sheet ---------- */
+$('#cfgBtn').addEventListener('click',()=>{const c=$('#cfg');c.hidden=!c.hidden;if(!c.hidden){$('#cfgUrl').value=cfg.url||'';$('#cfgKey').value=cfg.key||'';$('#cfgMsg').textContent=S.mode==='sheet'?'Đang kết nối Google Sheet.':'';$('#cfgUrl').focus()}});
+$('#cfgSave').addEventListener('click',async()=>{
+ const url=$('#cfgUrl').value.trim(),key=$('#cfgKey').value.trim(),m=$('#cfgMsg');
+ if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){m.textContent='Địa chỉ phải có dạng https://script.google.com/macros/s/.../exec';return}
+ if(!key){m.textContent='Chưa nhập mã truy cập';return}
+ const old={url:cfg.url,key:cfg.key};cfg.url=url;cfg.key=key;m.textContent='Đang kiểm tra…';
+ try{await apiGet({action:'ping'})}catch(e){Object.assign(cfg,old);m.textContent=e.code==='sai_ma'?'Mã truy cập không đúng.':'Không kết nối được. Kiểm tra lại địa chỉ và quyền truy cập “Bất kỳ ai” của Web App.';return}
+ await flushAll();lsSet('cfg',{url,key});S.mode='sheet';S.edited=false;m.textContent='';$('#cfg').hidden=true;
+ banner('Đã kết nối Google Sheet. Số liệu từ giờ lưu chung cho cả phòng.');loadPeriod(+$('#py').value,+$('#pm').value)});
+$('#cfgLocal').addEventListener('click',async()=>{await flushAll();lsSet('cfg',{url:'',key:''});cfg.url='';cfg.key='';$('#cfg').hidden=true;useLocal(true)});
 }
 </script>
 </body>
