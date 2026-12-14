@@ -56,7 +56,11 @@ td.u{padding:8px;color:var(--mute);white-space:nowrap}
 td.ix{padding:8px;text-align:center;color:var(--mute);width:3em}
 td input,td select,td textarea{font:inherit;font-size:16px;width:100%;border:0;background:transparent;color:inherit;padding:8px;min-height:42px;display:block;border-radius:0}
 td textarea{resize:vertical;min-height:42px;line-height:1.35}
-td input:focus,td select:focus,td textarea:focus{outline:2px solid var(--g);outline-offset:-2px;background:var(--g2)}
+td input:focus,td select:focus,td textarea:focus{outline:none}
+td[data-cell]{cursor:text;height:1px}
+td[data-cell]:has(select){cursor:pointer}
+td[data-cell]:focus-within{box-shadow:inset 0 0 0 2px var(--g);background:var(--g2)}
+td[data-cell]>input:only-child,td[data-cell]>select:only-child,td[data-cell]>textarea:only-child{height:100%}
 td.n input{text-align:right;font-variant-numeric:tabular-nums}
 td.a{background:var(--auto);text-align:right;padding:8px;font-weight:600;font-variant-numeric:tabular-nums}
 td .pv{display:block;font-size:12px;color:var(--mute);padding:0 8px 5px;text-align:right}
@@ -431,6 +435,12 @@ function onEdit(e){
 }
 $('#view').addEventListener('input',onEdit);
 $('#view').addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')onEdit(e)});
+/* Nhấp vào bất kỳ chỗ nào trong ô cũng nhập được */
+$('#view').addEventListener('mousedown',e=>{
+ const td=e.target.closest('td[data-cell]');if(!td||e.target.matches('input,select,textarea'))return;
+ const el=td.querySelector('input,select,textarea');if(!el)return;e.preventDefault();el.focus();
+ if(el.tagName==='SELECT'){try{el.showPicker()}catch(_){}}
+ else if(el.setSelectionRange&&el.type!=='checkbox'){const n=el.value.length;try{el.setSelectionRange(n,n)}catch(_){}}});
 $('#view').addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const t=b.dataset.t,c=T[t],d=D(t);
  if(b.dataset.act==='add'){d.items.push({id:uid()})}
