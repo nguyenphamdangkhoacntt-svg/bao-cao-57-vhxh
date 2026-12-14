@@ -154,7 +154,7 @@ b31:{code:'Bảng 3.1',title:'Cơ sở dữ liệu chuyên ngành',src:'Phụ l�
   if(ok(lk)&&ok(kl)&&lk>kl)x.w(`${n}: lũy kế (${fmt(lk)}) lớn hơn khối lượng phải thực hiện (${fmt(kl)})`,[it.id,'lk']);
   if(!String(it.ten||'').trim()&&(it.kl||it.lk||it.th))x.w(`Dòng ${i+1}: chưa ghi tên cơ sở dữ liệu`,[it.id,'ten']);
   const pi=(x.prev||[]).find(p=>String(p.ten||'').trim()&&p.ten===it.ten),pl=pi?num(pi.lk):NaN;
-  if(ok(lk)&&ok(pl)&&lk<pl)x.w(`${n}: lũy kế giảm so với tháng trước (${fmt(pl)} → ${fmt(lk)})${x.gt?' – đã có giải trình':' – cần ghi giải trình'}`,[it.id,'lk'],x.gt?'i':'b')})}},
+  if(ok(lk)&&ok(pl)&&lk<pl)x.w(`${n}: lũy kế giảm so với tháng trước (${fmt(pl)} → ${fmt(lk)}) – cần giải trình trong phần lời báo cáo`,[it.id,'lk'],'i')})}},
 
 b32:{code:'Bảng 3.2',title:'Điều kiện hạ tầng tối thiểu',src:'Phụ lục 03 · Mục 4d · Chủ trì tổng hợp',fq:'q',gt:1,
  note:'Phòng Kinh tế cung cấp thông tin điện lưới; các cơ quan, đơn vị cung cấp thông tin trang thiết bị, kết nối mạng.',
@@ -234,7 +234,6 @@ function gridOf(t){
   if(!d.items.length)g.push(['','(không có)']);
   if(c.summary)g.push(['',c.summary(d.items).map(([a,b])=>`${a}: ${b}`).join('; ')]);
  }
- if(String(d.gt||'').trim())g.push(['Giải trình: '+d.gt.trim()]);
  return g;
 }
 
@@ -326,7 +325,7 @@ function warns(t){
   const gt=String(d.gt||'').trim();
   const x={v,p:pg,raw:(r,k)=>raw(d,r,k),w,lab,
    le(r1,k1,r2,k2){const a=v(r1,k1),b=v(r2,k2);if(ok(a)&&ok(b)&&a>b)w(`${lab(r1,k1)} (${fmt(a)}) lớn hơn ${r1===r2?cn(k2):lab(r2,k2)} (${fmt(b)})`,[r1,k1])},
-   dec(r,k){const a=v(r,k),b=pg(r,k);if(ok(a)&&ok(b)&&a<b)w(`${lab(r,k)} giảm so với tháng trước (${fmt(b)} → ${fmt(a)})${gt?' – đã có giải trình':' – cần ghi giải trình'}`,[r,k],gt?'i':'b')}};
+   dec(r,k){const a=v(r,k),b=pg(r,k);if(ok(a)&&ok(b)&&a<b)w(`${lab(r,k)} giảm so với tháng trước (${fmt(b)} → ${fmt(a)}) – cần giải trình trong phần lời báo cáo`,[r,k],'i')}};
   c.check?.(x);
  }else{
   const items=d.items||[];
@@ -378,7 +377,7 @@ function section(t){
  ${c.note?`<p class="note">${esc(c.note)}</p>`:''}
  ${offq?'<div class="offq">Tháng này không phải kỳ báo cáo quý (tháng 3, 6, 9, 12). Có thể để trống.</div>':''}
  ${c.rows?fixedTable(t):listTable(t)}
- <div class="foot">${c.gt?`<div><label for="gt-${t}">Giải trình (chỉ tiêu giảm, chênh lệch với số liệu hệ thống)</label><textarea id="gt-${t}" data-t="${t}" data-g="1">${esc(d.gt)}</textarea></div>`:'<div></div>'}
+ <div class="foot"><div></div>
  <label class="chk"><input type="checkbox" data-t="${t}" data-sb="1"${d.sobo?' checked':''}> Số liệu sơ bộ</label></div>
  <ul class="w" id="w-${t}"></ul></section>`;
 }
